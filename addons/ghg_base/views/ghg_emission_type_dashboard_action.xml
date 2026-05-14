@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_ghg_emission_type_dashboard" model="ir.actions.client">
+        <field name="name">GHG — Emission type</field>
+        <field name="tag">ghg_base.GhgEmissionTypeDashboard</field>
+    </record>
+</odoo>

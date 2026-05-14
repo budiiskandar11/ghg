@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ghg_base.GhgDashboard">
+        <div class="o_ghg_dashboard h-100 flex-grow-1 w-100">
+            <div class="ghg-dash-header">
+                <h1>GHG emissions overview</h1>
+                <div class="ghg-dash-filters">
+                    <label>From</label>
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.dateFrom" t-on-change="onDateFrom"/>
+                    <label>To</label>
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.dateTo" t-on-change="onDateTo"/>
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="loadData">Apply</button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="ghg-dash-loading text-muted">Loading…</div>
+            </t>
+            <t t-elif="state.error">
+                <div class="ghg-dash-error" t-esc="state.error"/>
+            </t>
+            <t t-elif="state.data">
+                <div class="ghg-dash-cards">
+                    <div t-attf-class="ghg-dash-card ghg-card-co2e{{ hasDrillContext ? ' ghg-dash-drill' : '' }}" t-att-role="hasDrillContext ? 'button' : undefined" t-on-click="() => this.drillCard('co2e')">
+                        <div class="ghg-dash-card-label">Total CO₂e</div>
+                        <div class="ghg-dash-card-value" t-esc="formatTonne(state.data.cards.co2e)"/>
+                        <div class="ghg-dash-card-unit">t CO₂e</div>
+                    </div>
+                    <div class="ghg-dash-card ghg-card-co2 ghg-dash-drill" role="button" t-on-click="() => this.drillCard('co2')">
+                        <div class="ghg-dash-card-label">CO₂</div>
+                        <div class="ghg-dash-card-value" t-esc="formatTonne(state.data.cards.co2)"/>
+                        <div class="ghg-dash-card-unit">t CO₂e</div>
+                    </div>
+                    <div class="ghg-dash-card ghg-card-ch4 ghg-dash-drill" role="button" t-on-click="() => this.drillCard('ch4')">
+                        <div class="ghg-dash-card-label">CH₄</div>
+                        <div class="ghg-dash-card-value" t-esc="formatTonne(state.data.cards.ch4)"/>
+                        <div class="ghg-dash-card-unit">t CO₂e</div>
+                    </div>
+                    <div class="ghg-dash-card ghg-card-n2o ghg-dash-drill" role="button" t-on-click="() => this.drillCard('n2o')">
+                        <div class="ghg-dash-card-label">N₂O</div>
+                        <div class="ghg-dash-card-value" t-esc="formatTonne(state.data.cards.n2o)"/>
+                        <div class="ghg-dash-card-unit">t CO₂e</div>
+                    </div>
+                    <div class="ghg-dash-card ghg-card-other ghg-dash-drill" role="button" t-on-click="() => this.drillCard('other')">
+                        <div class="ghg-dash-card-label">Other emissions</div>
+                        <div class="ghg-dash-card-value" t-esc="formatTonne(state.data.cards.other)"/>
+                        <div class="ghg-dash-card-unit">t CO₂e</div>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-cat1-split ghg-dash-overview-split ghg-dash-section-cat1">
+                    <div class="ghg-dash-panel ghg-dash-panel--category1-chart ghg-dash-panel--total-month">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h3 class="ghg-cat1-subtitle mb-0">Chart — Total CO₂e (all categories)</h3>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" t-attf-class="btn {{ state.totalSeriesMode === 'month' ? 'btn-primary' : 'btn-outline-secondary' }}" t-on-click="() => this.setTotalSeriesMode('month')">Month</button>
+                                <button type="button" t-attf-class="btn {{ state.totalSeriesMode === 'year' ? 'btn-primary' : 'btn-outline-secondary' }}" t-on-click="() => this.setTotalSeriesMode('year')">Year</button>
+                            </div>
+                        </div>
+                        <div class="ghg-total-trend small mb-2">
+                            <span>MoM: <b t-esc="this.formatPct(state.data.total_trends?.mom_pct)"/></span>
+                            <span>YoY: <b t-esc="this.formatPct(state.data.total_trends?.yoy_pct)"/></span>
+                        </div>
+                        <p class="ghg-cat1-chart-hint small text-muted mb-2">Net debit minus credit across all categories.</p>
+                        <div class="ghg-c1-month-chart-scroll">
+                            <t t-if="!this.totalSeries().length">
+                                <p class="text-muted small mb-0">No data in the selected period.</p>
+                            </t>
+                            <t t-else="">
+                                <div class="ghg-c1-month-chart">
+                                    <t t-foreach="this.totalSeries()" t-as="mo" t-key="'tot-' + mo.key">
+                                        <div class="ghg-c1-month-col ghg-dash-drill" t-att-title="this.totalSeriesLabel(mo)" t-on-click="() => (state.totalSeriesMode === 'year' ? this.drillTotalYear(mo) : this.drillTotalMonth(mo))">
+                                            <div class="ghg-c1-month-bar-wrap">
+                                                <div class="ghg-c1-month-bar" t-att-title="formatCategory1Tonne(mo.tonne)" t-attf-style="height: {{ monthSeriesBarPct(mo.tonne, this.totalSeries()) }}%;"/>
+                                            </div>
+                                            <div class="ghg-c1-month-label text-truncate" t-att-title="mo.key" t-esc="this.totalSeriesLabel(mo)"/>
+                                            <div class="ghg-c1-month-val" t-esc="formatCategory1Tonne(mo.tonne)"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="ghg-dash-panel ghg-dash-panel--scope-donut">
+                        <h3 class="ghg-cat1-subtitle">Scope split (total CO₂e)</h3>
+                        <div class="ghg-scope-wrap">
+                            <div class="ghg-scope-donut" t-attf-style="{{ this.scopeDonutStyle(state.data.scope_breakdown) }}">
+                                <div class="ghg-scope-donut-inner">
+                                    <span class="ghg-scope-donut-total" t-esc="formatTonne(state.data.cards.co2e)"/>
+                                    <small>t CO₂e</small>
+                                </div>
+                            </div>
+                            <div class="ghg-scope-legend">
+                                <t t-foreach="state.data.scope_breakdown" t-as="row" t-key="'scope-' + row.scope">
+                                    <div class="ghg-scope-item">
+                                        <span t-attf-class="ghg-scope-dot ghg-scope-dot-{{ row.scope }}"/>
+                                        <span class="ghg-scope-label" t-esc="row.label"/>
+                                        <span class="ghg-scope-tonne" t-esc="formatTonne(row.tonne)"/>
+                                        <span class="ghg-scope-pct" t-esc="`${row.pct}%`"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-section-cat1">
+                    <h2 class="ghg-cat1-title-main" t-esc="state.data.category1_title"/>
+                    <div class="ghg-dash-cat1-split">
+                        <div class="ghg-dash-panel ghg-dash-panel--category1">
+                            <h3 class="ghg-cat1-subtitle">Table</h3>
+                            <div class="table-responsive">
+                            <table class="table table-sm table-striped table-hover ghg-cat1-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ghg-cat1-col-line">Line</th>
+                                        <t t-foreach="state.data.category1_facility_columns" t-as="col" t-key="col.key">
+                                            <th t-attf-class="text-end ghg-cat1-fac-head{{ state.data.category1_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="col.name" t-on-click.stop="() => this.drillFacilityColumn(state.data.category1_section_id, col)">
+                                                <span class="ghg-cat1-fac-name text-truncate d-inline-block" t-esc="col.name"/>
+                                            </th>
+                                        </t>
+                                        <th class="ghg-cat1-col-tonne text-end">Total t CO₂e</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="!state.data.category1_rows.length">
+                                        <tr>
+                                            <td t-att-colspan="state.data.category1_colspan" class="text-muted small">No Category 1 lines are configured.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="state.data.category1_rows" t-as="catrow" t-key="catrow.code">
+                                        <tr class="ghg-dash-drill" t-on-click="() => this.drillCategoryRow(state.data.category1_section_id, catrow)">
+                                            <td class="ghg-cat1-line" t-esc="catrow.name"/>
+                                            <t t-foreach="state.data.category1_facility_columns" t-as="col" t-key="catrow.code + '-' + col.key">
+                                                <td class="text-end font-monospace ghg-cat1-val small ghg-dash-drill" t-on-click.stop="() => this.drillCategoryFacility(state.data.category1_section_id, catrow, col)" t-esc="formatCategory1Tonne(catrow.by_facility[col_index])"/>
+                                            </t>
+                                            <td class="text-end font-monospace ghg-cat1-val fw-semibold" t-esc="formatCategory1Tonne(catrow.tonne)"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                        <div class="ghg-dash-panel ghg-dash-panel--category1-chart">
+                            <h3 class="ghg-cat1-subtitle">Chart — Category 1 total (t CO₂e / month)</h3>
+                            <p class="ghg-cat1-chart-hint small text-muted mb-2">Sum of all Category 1 lines per calendar month (net debit − credit).</p>
+                            <div class="ghg-c1-month-chart-scroll">
+                                <t t-if="!state.data.category1_by_month.length">
+                                    <p class="text-muted small mb-0">No months in the selected period.</p>
+                                </t>
+                                <t t-else="">
+                                    <div class="ghg-c1-month-chart">
+                                        <t t-foreach="state.data.category1_by_month" t-as="mo" t-key="mo.key">
+                                            <div t-attf-class="ghg-c1-month-col{{ state.data.category1_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="monthSeriesLabel(mo)" t-on-click="() => this.drillMonth(state.data.category1_section_id, mo)">
+                                                <div class="ghg-c1-month-bar-wrap">
+                                                    <div class="ghg-c1-month-bar" t-att-title="formatCategory1Tonne(mo.tonne)" t-attf-style="height: {{ monthSeriesBarPct(mo.tonne, state.data.category1_by_month) }}%;"/>
+                                                </div>
+                                                <div class="ghg-c1-month-label text-truncate" t-att-title="mo.key" t-esc="monthSeriesLabel(mo)"/>
+                                                <div class="ghg-c1-month-val" t-esc="formatCategory1Tonne(mo.tonne)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-section-cat1" t-if="state.data.category2_title">
+                    <h2 class="ghg-cat1-title-main" t-esc="state.data.category2_title"/>
+                    <div class="ghg-dash-cat1-split">
+                        <div class="ghg-dash-panel ghg-dash-panel--category1">
+                            <h3 class="ghg-cat1-subtitle">Table</h3>
+                            <div class="table-responsive">
+                            <table class="table table-sm table-striped table-hover ghg-cat1-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ghg-cat1-col-line">Line</th>
+                                        <t t-foreach="state.data.category2_facility_columns" t-as="col" t-key="col.key">
+                                            <th t-attf-class="text-end ghg-cat1-fac-head{{ state.data.category2_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="col.name" t-on-click.stop="() => this.drillFacilityColumn(state.data.category2_section_id, col)">
+                                                <span class="ghg-cat1-fac-name text-truncate d-inline-block" t-esc="col.name"/>
+                                            </th>
+                                        </t>
+                                        <th class="ghg-cat1-col-tonne text-end">Total t CO₂e</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="!state.data.category2_rows.length">
+                                        <tr>
+                                            <td t-att-colspan="state.data.category2_colspan" class="text-muted small">No lines are configured for this category.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="state.data.category2_rows" t-as="catrow" t-key="catrow.code">
+                                        <tr class="ghg-dash-drill" t-on-click="() => this.drillCategoryRow(state.data.category2_section_id, catrow)">
+                                            <td class="ghg-cat1-line" t-esc="catrow.name"/>
+                                            <t t-foreach="state.data.category2_facility_columns" t-as="col" t-key="'c2-' + catrow.code + '-' + col.key">
+                                                <td class="text-end font-monospace ghg-cat1-val small ghg-dash-drill" t-on-click.stop="() => this.drillCategoryFacility(state.data.category2_section_id, catrow, col)" t-esc="formatCategory1Tonne(catrow.by_facility[col_index])"/>
+                                            </t>
+                                            <td class="text-end font-monospace ghg-cat1-val fw-semibold" t-esc="formatCategory1Tonne(catrow.tonne)"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                        <div class="ghg-dash-panel ghg-dash-panel--category1-chart">
+                            <h3 class="ghg-cat1-subtitle">Chart — total (t CO₂e / month)</h3>
+                            <p class="ghg-cat1-chart-hint small text-muted mb-2">All lines in this category per calendar month (net debit − credit).</p>
+                            <div class="ghg-c1-month-chart-scroll">
+                                <t t-if="!state.data.category2_by_month.length">
+                                    <p class="text-muted small mb-0">No months in the selected period.</p>
+                                </t>
+                                <t t-else="">
+                                    <div class="ghg-c1-month-chart">
+                                        <t t-foreach="state.data.category2_by_month" t-as="mo" t-key="'c2-' + mo.key">
+                                            <div t-attf-class="ghg-c1-month-col{{ state.data.category2_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="monthSeriesLabel(mo)" t-on-click="() => this.drillMonth(state.data.category2_section_id, mo)">
+                                                <div class="ghg-c1-month-bar-wrap">
+                                                    <div class="ghg-c1-month-bar" t-att-title="formatCategory1Tonne(mo.tonne)" t-attf-style="height: {{ monthSeriesBarPct(mo.tonne, state.data.category2_by_month) }}%;"/>
+                                                </div>
+                                                <div class="ghg-c1-month-label text-truncate" t-att-title="mo.key" t-esc="monthSeriesLabel(mo)"/>
+                                                <div class="ghg-c1-month-val" t-esc="formatCategory1Tonne(mo.tonne)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-section-cat1" t-if="state.data.category3_title">
+                    <h2 class="ghg-cat1-title-main" t-esc="state.data.category3_title"/>
+                    <div class="ghg-dash-cat1-split">
+                        <div class="ghg-dash-panel ghg-dash-panel--category1">
+                            <h3 class="ghg-cat1-subtitle">Table</h3>
+                            <div class="table-responsive">
+                            <table class="table table-sm table-striped table-hover ghg-cat1-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ghg-cat1-col-line">Line</th>
+                                        <t t-foreach="state.data.category3_facility_columns" t-as="col" t-key="col.key">
+                                            <th t-attf-class="text-end ghg-cat1-fac-head{{ state.data.category3_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="col.name" t-on-click.stop="() => this.drillFacilityColumn(state.data.category3_section_id, col)">
+                                                <span class="ghg-cat1-fac-name text-truncate d-inline-block" t-esc="col.name"/>
+                                            </th>
+                                        </t>
+                                        <th class="ghg-cat1-col-tonne text-end">Total t CO₂e</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="!state.data.category3_rows.length">
+                                        <tr>
+                                            <td t-att-colspan="state.data.category3_colspan" class="text-muted small">No lines are configured for this category.</td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="state.data.category3_rows" t-as="catrow" t-key="catrow.code">
+                                        <tr class="ghg-dash-drill" t-on-click="() => this.drillCategoryRow(state.data.category3_section_id, catrow)">
+                                            <td class="ghg-cat1-line" t-esc="catrow.name"/>
+                                            <t t-foreach="state.data.category3_facility_columns" t-as="col" t-key="'c3-' + catrow.code + '-' + col.key">
+                                                <td class="text-end font-monospace ghg-cat1-val small ghg-dash-drill" t-on-click.stop="() => this.drillCategoryFacility(state.data.category3_section_id, catrow, col)" t-esc="formatCategory1Tonne(catrow.by_facility[col_index])"/>
+                                            </t>
+                                            <td class="text-end font-monospace ghg-cat1-val fw-semibold" t-esc="formatCategory1Tonne(catrow.tonne)"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                        <div class="ghg-dash-panel ghg-dash-panel--category1-chart">
+                            <h3 class="ghg-cat1-subtitle">Chart — total (t CO₂e / month)</h3>
+                            <p class="ghg-cat1-chart-hint small text-muted mb-2">All lines in this category per calendar month (net debit − credit).</p>
+                            <div class="ghg-c1-month-chart-scroll">
+                                <t t-if="!state.data.category3_by_month.length">
+                                    <p class="text-muted small mb-0">No months in the selected period.</p>
+                                </t>
+                                <t t-else="">
+                                    <div class="ghg-c1-month-chart">
+                                        <t t-foreach="state.data.category3_by_month" t-as="mo" t-key="'c3-' + mo.key">
+                                            <div t-attf-class="ghg-c1-month-col{{ state.data.category3_section_id ? ' ghg-dash-drill' : '' }}" t-att-title="monthSeriesLabel(mo)" t-on-click="() => this.drillMonth(state.data.category3_section_id, mo)">
+                                                <div class="ghg-c1-month-bar-wrap">
+                                                    <div class="ghg-c1-month-bar" t-att-title="formatCategory1Tonne(mo.tonne)" t-attf-style="height: {{ monthSeriesBarPct(mo.tonne, state.data.category3_by_month) }}%;"/>
+                                                </div>
+                                                <div class="ghg-c1-month-label text-truncate" t-att-title="mo.key" t-esc="monthSeriesLabel(mo)"/>
+                                                <div class="ghg-c1-month-val" t-esc="formatCategory1Tonne(mo.tonne)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-indirect-below">
+                    <div class="ghg-dash-panel ghg-dash-panel--indirect">
+                        <h2>Indirect GHG — Categories 4–6 (summary)</h2>
+                        <t t-foreach="state.data.indirect_by_section" t-as="row" t-key="row.key">
+                            <div t-attf-class="ghg-bar-row{{ row.section_id ? ' ghg-dash-drill' : '' }}" t-on-click="() => this.drillIndirectRow(row)">
+                                <div class="ghg-bar-head d-flex justify-content-between align-items-baseline gap-2">
+                                    <span class="ghg-bar-name" t-esc="row.label"/>
+                                    <span class="ghg-bar-tonne" t-esc="formatTonne(row.tonne)"/>
+                                </div>
+                                <div class="ghg-bar-track">
+                                    <div class="ghg-bar-fill" t-attf-style="width: {{ row.bar_pct }}%;"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="ghg-dash-bottom">
+                    <h2>Emissions by facility</h2>
+                    <t t-if="!state.data.facility_top.length">
+                        <p class="text-muted mb-0 small">No emission items in this period.</p>
+                    </t>
+                    <t t-else="">
+                        <div class="ghg-facility-grid">
+                            <t t-foreach="state.data.facility_top" t-as="row" t-key="row_index">
+                                <div class="ghg-bar-row ghg-dash-drill" role="button" t-on-click="() => this.drillFacilityRow(row)">
+                                    <div class="ghg-bar-head d-flex justify-content-between align-items-baseline gap-2">
+                                        <span class="ghg-bar-name" t-esc="row.name"/>
+                                        <span class="ghg-bar-tonne" t-esc="formatTonne(row.tonne)"/>
+                                    </div>
+                                    <div class="ghg-bar-track">
+                                        <div class="ghg-bar-fill" t-attf-style="width: {{ row.bar_pct }}%;"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

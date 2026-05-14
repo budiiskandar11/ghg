@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_asset_vehicle_search" model="ir.ui.view">
+        <field name="name">ghg.asset.vehicle.search</field>
+        <field name="model">ghg.asset.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Vehicles">
+                <field name="name"/>
+                <field name="vehicle_number"/>
+                <field name="vehicle_type"/>
+                <field name="facility_id"/>
+                <field name="operating_unit_id"/>
+                <field name="emission_factor_id"/>
+                <field name="tag_ids"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Facility" name="group_facility" domain="[]" context="{'group_by': 'facility_id'}"/>
+                    <filter string="Operating unit" name="group_ou" domain="[]" context="{'group_by': 'operating_unit_id'}"/>
+                    <filter string="Vehicle type" name="group_vehicle_type" domain="[]" context="{'group_by': 'vehicle_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ghg_asset_vehicle_list" model="ir.ui.view">
+        <field name="name">ghg.asset.vehicle.list</field>
+        <field name="model">ghg.asset.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehicles" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="vehicle_number"/>
+                <field name="vehicle_type"/>
+                <field name="facility_id"/>
+                <field name="operating_unit_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="emission_factor_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ghg_asset_vehicle_form" model="ir.ui.view">
+        <field name="name">ghg.asset.vehicle.form</field>
+        <field name="model">ghg.asset.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Vehicle name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vehicle_number"/>
+                            <field name="vehicle_type"/>
+                            <field name="sequence"/>
+                            <field name="facility_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="operating_unit_id"/>
+                        </group>
+                        <group>
+                            <field name="emission_factor_id"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ghg_asset_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">ghg.asset.vehicle</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_asset_vehicle_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a vehicle</p>
+            <p>Link each asset to a facility, operating unit, optional emission factor, and tags.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_ghg_emission_entry_hub" model="ir.actions.client">
+        <field name="name">Emission entries by category</field>
+        <field name="tag">ghg_base.GhgEmissionEntryHub</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

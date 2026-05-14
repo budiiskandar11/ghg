@@ -1,0 +1,750 @@
+/* Scroll inside the action pane: parent is usually a flex column with overflow hidden. */
+.o_ghg_dashboard {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.25rem 1.5rem 2rem;
+    background: linear-gradient(180deg, #f4f7f9 0%, #eef2f5 100%);
+
+    .ghg-dash-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1a3d2e;
+            margin: 0;
+        }
+
+        .ghg-dash-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+
+            label {
+                font-size: 0.8rem;
+                color: #5c6f66;
+                margin: 0;
+            }
+
+            input[type="date"] {
+                max-width: 11rem;
+            }
+        }
+    }
+
+    .ghg-dash-cards {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+
+        @media (max-width: 1200px) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .ghg-dash-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1rem 1rem 0.85rem;
+        box-shadow: 0 2px 8px rgba(26, 61, 46, 0.08);
+        border: 1px solid rgba(26, 61, 46, 0.06);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--ghg-card-accent, #2d8a6e);
+            border-radius: 10px 0 0 10px;
+        }
+
+        .ghg-dash-card-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7f76;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .ghg-dash-card-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #143729;
+            line-height: 1.2;
+        }
+
+        .ghg-dash-card-unit {
+            font-size: 0.75rem;
+            color: #8a9a92;
+            margin-top: 0.15rem;
+        }
+
+        &.ghg-card-co2e {
+            --ghg-card-accent: #1f6b55;
+        }
+        &.ghg-card-co2 {
+            --ghg-card-accent: #3d8fd4;
+        }
+        &.ghg-card-ch4 {
+            --ghg-card-accent: #c97a2d;
+        }
+        &.ghg-card-n2o {
+            --ghg-card-accent: #7b5cbf;
+        }
+        &.ghg-card-other {
+            --ghg-card-accent: #5a6b7a;
+        }
+    }
+
+    .ghg-dash-section-cat1 {
+        margin-bottom: 1.25rem;
+    }
+
+    .ghg-cat1-title-main {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #1a3d2e;
+        margin: 0 0 0.75rem;
+        line-height: 1.35;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #d8e4dd;
+    }
+
+    .ghg-dash-cat1-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 1rem;
+        align-items: start;
+
+        @media (max-width: 1100px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ghg-dash-overview-split {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .ghg-cat1-subtitle {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #5c6f66;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin: 0 0 0.5rem;
+        padding: 0;
+        border: none;
+    }
+
+    .ghg-dash-panel--category1-chart {
+        min-height: 11rem;
+
+        .ghg-cat1-chart-hint {
+            margin-top: -0.15rem;
+        }
+
+        .ghg-c1-month-chart-scroll {
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+        }
+
+        .ghg-c1-month-chart {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: flex-start;
+            gap: 0.4rem 0.55rem;
+            min-height: 148px;
+            padding: 0.35rem 0.15rem 0;
+        }
+
+        .ghg-c1-month-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+            min-width: 2.6rem;
+            max-width: 4rem;
+        }
+
+        .ghg-c1-month-bar-wrap {
+            height: 110px;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(232, 238, 235, 0.55) 100%);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .ghg-c1-month-bar {
+            width: 70%;
+            max-width: 1.1rem;
+            min-height: 0;
+            border-radius: 4px 4px 2px 2px;
+            background: linear-gradient(180deg, #3daf8c, #1f6b55);
+            transition: height 0.35s ease;
+        }
+
+        .ghg-c1-month-label {
+            font-size: 0.65rem;
+            color: #5c6f66;
+            margin-top: 0.35rem;
+            max-width: 100%;
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        .ghg-c1-month-val {
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: #143729;
+            font-variant-numeric: tabular-nums;
+            margin-top: 0.15rem;
+            text-align: center;
+            line-height: 1.1;
+        }
+    }
+
+    .ghg-dash-panel--total-month {
+        min-height: 18rem;
+
+        .ghg-total-trend {
+            display: flex;
+            gap: 0.85rem;
+            color: #4f665d;
+            b {
+                color: #143729;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        .ghg-c1-month-chart {
+            min-height: 190px;
+            gap: 0.5rem 0.65rem;
+        }
+
+        .ghg-c1-month-col {
+            min-width: 3.1rem;
+            max-width: 4.6rem;
+        }
+
+        .ghg-c1-month-bar-wrap {
+            height: 145px;
+        }
+
+        .ghg-c1-month-bar {
+            max-width: 1.25rem;
+        }
+
+        .ghg-c1-month-label {
+            font-size: 0.7rem;
+        }
+
+        .ghg-c1-month-val {
+            font-size: 0.68rem;
+        }
+
+        .ghg-c1-month-bar {
+            background: linear-gradient(180deg, #4a6fa5, #2f4f7f);
+        }
+    }
+
+    .ghg-dash-panel--scope-donut {
+        min-height: 18rem;
+
+        .ghg-scope-wrap {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .ghg-scope-donut {
+            width: 225px;
+            height: 225px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(26, 61, 46, 0.14);
+                filter: saturate(1.06);
+            }
+        }
+        .ghg-scope-donut-inner {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            border: 1px solid #e2ece7;
+            .ghg-scope-donut-total {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #143729;
+                line-height: 1.1;
+            }
+            small {
+                color: #6b7f76;
+                font-size: 0.78rem;
+            }
+        }
+        .ghg-scope-legend {
+            min-width: 220px;
+            display: grid;
+            gap: 0.55rem;
+        }
+        .ghg-scope-item {
+            display: grid;
+            grid-template-columns: 12px minmax(90px, 1fr) auto auto;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+        }
+        .ghg-scope-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            &.ghg-scope-dot-1 { background: #2f7d5e; }
+            &.ghg-scope-dot-2 { background: #4a6fa5; }
+            &.ghg-scope-dot-3 { background: #c97a2d; }
+        }
+        .ghg-scope-label { color: #3d5249; }
+        .ghg-scope-tonne {
+            color: #143729;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+        .ghg-scope-pct {
+            color: #5c6f66;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .ghg-dash-indirect-below {
+        margin-bottom: 1.25rem;
+    }
+
+    .ghg-dash-panel--category1 {
+        .ghg-cat1-table {
+            font-size: 0.8rem;
+            border: 1px solid #dee6e2;
+
+            .ghg-cat1-fac-head {
+                max-width: 7rem;
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: #1a3d2e;
+                vertical-align: bottom;
+            }
+
+            .ghg-cat1-fac-name {
+                max-width: 6.5rem;
+            }
+
+            thead th {
+                background: #e8f0ec;
+                color: #1a3d2e;
+                font-weight: 600;
+                border-bottom: 1px solid #c5d4cc;
+                white-space: nowrap;
+            }
+
+            tbody td {
+                vertical-align: middle;
+                border-color: #e8eeeb;
+            }
+
+            .ghg-cat1-col-line {
+                min-width: 14rem;
+            }
+
+            .ghg-cat1-col-tonne {
+                min-width: 6.5rem;
+            }
+
+            .ghg-cat1-line {
+                color: #243d33;
+            }
+
+            .ghg-cat1-val {
+                font-size: 0.82rem;
+            }
+        }
+    }
+
+    .ghg-dash-panel {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1rem 1.1rem 1.1rem;
+        box-shadow: 0 2px 8px rgba(26, 61, 46, 0.07);
+        border: 1px solid rgba(26, 61, 46, 0.06);
+
+        h2 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a3d2e;
+            margin: 0 0 0.85rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e8eeeb;
+        }
+    }
+
+    .ghg-bar-row {
+        margin-bottom: 0.7rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .ghg-bar-head {
+            margin-bottom: 0.25rem;
+        }
+
+        .ghg-bar-name {
+            color: #3d5249;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.8rem;
+        }
+
+        .ghg-bar-track {
+            height: 8px;
+            background: #e8eeeb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .ghg-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #2d8a6e, #4cb89a);
+            transition: width 0.35s ease;
+        }
+
+        .ghg-bar-tonne {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #143729;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .ghg-dash-panel--indirect .ghg-bar-fill {
+        background: linear-gradient(90deg, #4a6fa5, #6a9bd8);
+    }
+
+    .ghg-dash-bottom {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1rem 1.1rem 1.1rem;
+        box-shadow: 0 2px 8px rgba(26, 61, 46, 0.07);
+        border: 1px solid rgba(26, 61, 46, 0.06);
+
+        h2 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a3d2e;
+            margin: 0 0 0.85rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e8eeeb;
+        }
+
+        .ghg-facility-grid .ghg-bar-name {
+            font-weight: 500;
+        }
+    }
+
+    .ghg-dash-loading,
+    .ghg-dash-error {
+        padding: 2rem;
+        text-align: center;
+        color: #5c6f66;
+    }
+
+    .ghg-dash-error {
+        color: #b23a3a;
+    }
+
+    .ghg-dash-drill-hint {
+        max-width: 42rem;
+    }
+
+    .ghg-dash-drill {
+        cursor: pointer;
+    }
+
+    .ghg-dash-card.ghg-dash-drill:hover {
+        box-shadow: 0 4px 14px rgba(26, 61, 46, 0.12);
+    }
+
+    .ghg-cat1-table th.ghg-dash-drill:hover,
+    .ghg-cat1-table td.ghg-dash-drill:hover {
+        background-color: rgba(45, 138, 110, 0.1);
+    }
+
+    .ghg-c1-month-col.ghg-dash-drill:hover .ghg-c1-month-bar-wrap {
+        background: linear-gradient(180deg, rgba(45, 138, 110, 0.12) 0%, rgba(232, 238, 235, 0.75) 100%);
+    }
+
+    .ghg-bar-row.ghg-dash-drill:hover .ghg-bar-fill {
+        filter: brightness(1.06);
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* GHG emission type dashboard (separate client action)                        */
+/* -------------------------------------------------------------------------- */
+
+.o_ghg_et_dashboard {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1.25rem 1.5rem 2rem;
+    background: linear-gradient(180deg, #f6f8fb 0%, #eef1f6 100%);
+
+    .ghg-et-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin: 0 0 0.35rem;
+        }
+    }
+
+    .ghg-et-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(30, 58, 95, 0.1);
+        background: #fff;
+        box-shadow: 0 1px 4px rgba(30, 58, 95, 0.06);
+
+        label {
+            font-size: 0.8rem;
+            color: #5c6f66;
+            margin: 0;
+            flex: 0 0 auto;
+        }
+
+        input[type="date"] {
+            flex: 1 1 10rem;
+            min-width: 9rem;
+            max-width: none;
+        }
+
+        .btn {
+            flex: 0 0 auto;
+            margin-left: auto;
+        }
+    }
+
+    .ghg-et-loading,
+    .ghg-et-error {
+        padding: 2rem;
+        text-align: center;
+        color: #5c6f66;
+    }
+
+    .ghg-et-error {
+        color: #b23a3a;
+    }
+
+    .ghg-et-panels {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .ghg-et-type-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .ghg-et-type-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) auto auto;
+        gap: 0.5rem 0.75rem;
+        align-items: center;
+    }
+
+    .ghg-et-type-label {
+        font-size: 0.85rem;
+        color: #2c3e50;
+    }
+
+    .ghg-et-type-track {
+        height: 12px;
+        border-radius: 6px;
+        background: #e4e9ef;
+        overflow: hidden;
+    }
+
+    .ghg-et-type-fill {
+        height: 100%;
+        border-radius: 6px;
+        min-width: 0;
+        transition: width 0.2s ease;
+    }
+
+    .ghg-et-type-val {
+        font-size: 0.85rem;
+        text-align: right;
+    }
+
+    .ghg-et-type-pct {
+        min-width: 2.75rem;
+        text-align: right;
+    }
+
+    .ghg-et-seg--electricity {
+        background: linear-gradient(180deg, #5b9bd5, #3a7ab8);
+    }
+
+    .ghg-et-seg--fuel {
+        background: linear-gradient(180deg, #c97a2d, #a85f1c);
+    }
+
+    .ghg-et-seg--rail {
+        background: linear-gradient(180deg, #7f8c8d, #5d6a6b);
+    }
+
+    .ghg-et-seg--other {
+        background: linear-gradient(180deg, #9b7ed9, #7b5fc2);
+    }
+
+    .ghg-et-seg--unknown {
+        background: linear-gradient(180deg, #aab7b8, #8a9697);
+    }
+
+    .ghg-et-month-scroll {
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+
+    .ghg-et-month-chart {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+        min-height: 160px;
+    }
+
+    .ghg-et-month-col {
+        flex: 0 0 auto;
+        width: 3.25rem;
+        text-align: center;
+    }
+
+    .ghg-et-month-bar-wrap {
+        height: 140px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        border-radius: 6px;
+        background: linear-gradient(180deg, rgba(30, 58, 95, 0.06) 0%, rgba(30, 58, 95, 0.02) 100%);
+    }
+
+    .ghg-et-month-stack {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 78%;
+        max-width: 100%;
+        min-height: 0;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .ghg-et-seg {
+        width: 100%;
+        min-height: 1px;
+        flex: 0 0 auto;
+    }
+
+    .ghg-et-month-label {
+        font-size: 0.65rem;
+        color: #5c6f66;
+        margin-top: 0.35rem;
+        max-width: 100%;
+    }
+
+    .ghg-et-month-val {
+        font-size: 0.65rem;
+        color: #2c3e50;
+    }
+
+    .ghg-et-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .ghg-et-legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+    }
+
+    .ghg-et-legend-item.ghg-et-seg--electricity .ghg-et-legend-dot {
+        background: #3a7ab8;
+    }
+
+    .ghg-et-legend-item.ghg-et-seg--fuel .ghg-et-legend-dot {
+        background: #a85f1c;
+    }
+
+    .ghg-et-legend-item.ghg-et-seg--rail .ghg-et-legend-dot {
+        background: #5d6a6b;
+    }
+
+    .ghg-et-legend-item.ghg-et-seg--other .ghg-et-legend-dot {
+        background: #7b5fc2;
+    }
+
+    .ghg-et-legend-item.ghg-et-seg--unknown .ghg-et-legend-dot {
+        background: #8a9697;
+    }
+}

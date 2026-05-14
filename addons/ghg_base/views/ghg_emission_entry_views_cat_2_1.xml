@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Legacy view `view_ghg_emission_entry_form_cat_2_1` removed from module data; upgrade drops it. Clear custom view_ids so the shared emission entry form (with category-driven banner) is used. -->
+    <record id="action_ghg_emission_entry_cat2_imported_electricity" model="ir.actions.act_window">
+        <field name="view_ids" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>

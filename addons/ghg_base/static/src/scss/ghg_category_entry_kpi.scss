@@ -1,0 +1,188 @@
+/* Category emission entry KPI strip (list embed + hub) */
+
+.o_ghg_cat_entry_kpi {
+    .o_ghg_cat_kpi-scroll {
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+
+    .o_ghg_cat_kpi-months {
+        min-height: 140px;
+        align-items: flex-end;
+    }
+
+    .o_ghg_cat_kpi-month-col {
+        flex: 0 0 auto;
+        width: 3.1rem;
+    }
+
+    .o_ghg_cat_kpi-month-wrap {
+        height: 120px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        border-radius: 6px;
+        background: linear-gradient(
+            180deg,
+            rgba(30, 58, 95, 0.06) 0%,
+            rgba(30, 58, 95, 0.02) 100%
+        );
+    }
+
+    .o_ghg_cat_kpi-month-bar {
+        width: 72%;
+        max-width: 100%;
+        border-radius: 4px 4px 0 0;
+        background: linear-gradient(180deg, #5b9bd5, #3a7ab8);
+        min-height: 2px;
+        transition: height 0.2s ease;
+    }
+
+    .o_ghg_cat_kpi-month-lbl {
+        font-size: 0.65rem;
+        color: #5c6f66;
+        margin-top: 0.3rem;
+        max-width: 100%;
+    }
+
+    .o_ghg_cat_kpi-month-val {
+        color: #2c3e50;
+    }
+
+    .o_ghg_cat_kpi-month-stack {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 72%;
+        max-width: 100%;
+        min-height: 0;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .o_ghg_cat_kpi-stack-seg {
+        width: 100%;
+        min-height: 1px;
+        flex: 0 0 auto;
+    }
+
+    .o_ghg_cat_kpi-stack-seg--car {
+        background: linear-gradient(180deg, #5b9bd5, #3a7ab8);
+    }
+    .o_ghg_cat_kpi-stack-seg--motocycle {
+        background: linear-gradient(180deg, #9b7ed9, #7b5fc2);
+    }
+    .o_ghg_cat_kpi-stack-seg--dump_truck {
+        background: linear-gradient(180deg, #c97a2d, #a85f1c);
+    }
+    .o_ghg_cat_kpi-stack-seg--heavy_vehicle {
+        background: linear-gradient(180deg, #7f8c8d, #5d6a6b);
+    }
+    .o_ghg_cat_kpi-stack-seg--no_vehicle {
+        background: linear-gradient(180deg, #aab7b8, #8a9697);
+    }
+
+    .o_ghg_cat_kpi-ou-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) auto;
+        gap: 0.4rem 0.6rem;
+        align-items: center;
+    }
+
+    .o_ghg_cat_kpi-ou-track {
+        height: 10px;
+        border-radius: 5px;
+        background: #e4e9ef;
+        overflow: hidden;
+    }
+
+    .o_ghg_cat_kpi-ou-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(90deg, #7ecb5f, #4a9c3e);
+        min-width: 0;
+        transition: width 0.2s ease;
+    }
+
+    .o_ghg_cat_kpi-ou-val {
+        text-align: right;
+        min-width: 3.5rem;
+    }
+
+    .o_ghg_cat_kpi-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .o_ghg_cat_kpi-legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+        background: #3a7ab8;
+    }
+
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--car .o_ghg_cat_kpi-legend-dot {
+        background: #3a7ab8;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--motocycle .o_ghg_cat_kpi-legend-dot {
+        background: #7b5fc2;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--dump_truck .o_ghg_cat_kpi-legend-dot {
+        background: #a85f1c;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--heavy_vehicle .o_ghg_cat_kpi-legend-dot {
+        background: #5d6a6b;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--no_vehicle .o_ghg_cat_kpi-legend-dot {
+        background: #8a9697;
+    }
+
+    .o_ghg_cat_kpi-matrix-scroll {
+        overflow-x: auto;
+        max-width: 100%;
+        border-radius: 8px;
+        border: 1px solid rgba(30, 58, 95, 0.1);
+    }
+
+    .o_ghg_cat_kpi-matrix {
+        margin-bottom: 0;
+        min-width: max(100%, 480px);
+
+        th,
+        td {
+            vertical-align: middle;
+        }
+
+        thead th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #5c6f66;
+        }
+
+        .o_ghg_cat_kpi-matrix-sticky {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #fff;
+            box-shadow: 2px 0 6px rgba(30, 58, 95, 0.06);
+            max-width: 12rem;
+        }
+
+        thead .o_ghg_cat_kpi-matrix-sticky {
+            background: #f8fafc;
+            z-index: 3;
+        }
+
+        tfoot .o_ghg_cat_kpi-matrix-sticky {
+            background: #f1f5f9;
+        }
+    }
+}
+
+.o_ghg_cat_dashboard_hub {
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #f6f8fb 0%, #eef1f6 100%);
+}

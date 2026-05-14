@@ -1,0 +1,75 @@
+// Halaman /ghg/konsep-inventarisasi-karbon — tampilan kartu per slide + gambar
+
+.ghg-carbon-concepts {
+  .ghg-cc-hero {
+    background: linear-gradient(135deg, #0b5ed7 0%, #042c7c 45%, #031633 100%);
+    color: #fff;
+
+    h1 {
+      color: #fff;
+    }
+
+    .ghg-cc-hero-muted {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .ghg-cc-hero-panel {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    code {
+      font-size: 0.85em;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      background: rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  .ghg-cc-card {
+    border-radius: 0.75rem;
+  }
+
+  .ghg-cc-card__head {
+    background: linear-gradient(90deg, #0d6efd, #6f42c1);
+    border: none;
+  }
+
+  .ghg-cc-media-col {
+    background: rgba(13, 110, 253, 0.06);
+  }
+
+  .ghg-cc-text-col {
+    background: #fff;
+  }
+
+  .ghg-cc-figure {
+    margin: 0;
+    text-align: center;
+
+    img {
+      /* Hindari CSS min() di sini — compiler Sass Odoo bisa error (vh vs px). */
+      max-height: 78vh;
+      max-width: 100%;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      object-fit: contain;
+      box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .ghg-cc-figure--empty {
+    min-height: 180px;
+    padding: 1rem;
+  }
+
+  .ghg-cc-text {
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .tracking-wide {
+    letter-spacing: 0.06em;
+  }
+}

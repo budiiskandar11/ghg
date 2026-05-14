@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Hapus halaman statis bila sudah pernah terpasang, agar route controller dipakai. -->
+  <delete model="website.page" search="[('url', '=', '/ghg/ringkasan-karbon')]"/>
+
+  <template id="public_carbon_dashboard_dynamic" name="Ringkasan jejak karbon (publik, dinamis)">
+    <t t-call="website.layout">
+      <div id="wrap" class="oe_structure ghg-pub-carbon">
+        <div class="ghg-pub-carbon__shell">
+          <div class="row g-0 ghg-pub-carbon__row">
+            <aside class="col-lg-4 ghg-pub-carbon__sidebar">
+              <div class="ghg-pub-carbon__brand" t-esc="company_name or 'Organisation'"/>
+
+              <div class="ghg-pub-carbon__netzero">
+                <div class="ghg-pub-carbon__netzero-labels">
+                  <span>Baseline 2019</span>
+                  <span>Target 2030</span>
+                </div>
+                <div class="ghg-pub-carbon__netzero-track">
+                  <div class="ghg-pub-carbon__netzero-fill" t-attf-style="width: {{ netzero_fill_pct }}%;"/>
+                  <div class="ghg-pub-carbon__netzero-marker" t-attf-style="left: {{ marker_pct }}%;"/>
+                </div>
+                <div class="ghg-pub-carbon__netzero-year" t-esc="year"/>
+              </div>
+
+              <div class="ghg-pub-carbon__head">
+                <h1 class="ghg-pub-carbon__head-title">Ringkasan</h1>
+                <form action="/ghg/ringkasan-karbon" method="get" class="d-inline">
+                  <select name="year" class="ghg-pub-carbon__year-select" onchange="this.form.submit()">
+                    <t t-foreach="year_options" t-as="opt_y" t-key="str(opt_y)">
+                      <option t-att-value="opt_y" t-att-selected="opt_y == year" t-esc="opt_y"/>
+                    </t>
+                  </select>
+                </form>
+              </div>
+
+              <div class="ghg-pub-carbon__hero-card">
+                <div class="ghg-pub-carbon__hero-label">Total jejak karbon</div>
+                <div class="ghg-pub-carbon__hero-sub">Operasi (scope 1 &amp; 2)</div>
+                <div>
+                  <span class="ghg-pub-carbon__hero-value" t-esc="fmt_total_s12"/>
+                  <span class="ghg-pub-carbon__hero-unit">t CO₂e</span>
+                </div>
+              </div>
+
+              <div class="ghg-pub-carbon__scope-card">
+                <div class="ghg-pub-carbon__scope-title">Emisi scope 1</div>
+                <div>
+                  <span class="ghg-pub-carbon__scope-value" t-esc="fmt_scope1"/>
+                  <span class="ghg-pub-carbon__scope-unit"> t CO₂e</span>
+                </div>
+                <p class="ghg-pub-carbon__scope-desc">Emisi langsung dari sumber yang dimiliki atau dikendalikan organisasi.</p>
+              </div>
+
+              <div class="ghg-pub-carbon__scope-card">
+                <div class="ghg-pub-carbon__scope-title">Emisi scope 2</div>
+                <div>
+                  <span class="ghg-pub-carbon__scope-value" t-esc="fmt_scope2"/>
+                  <span class="ghg-pub-carbon__scope-unit"> t CO₂e</span>
+                </div>
+                <p class="ghg-pub-carbon__scope-desc">Emisi tidak langsung dari energi yang dibeli (listrik, uap, panas, dingin).</p>
+              </div>
+
+              <div class="ghg-pub-carbon__scope-card">
+                <div class="ghg-pub-carbon__scope-title">Emisi scope 3</div>
+                <div>
+                  <span class="ghg-pub-carbon__scope-value" t-esc="fmt_scope3"/>
+                  <span class="ghg-pub-carbon__scope-unit"> t CO₂e</span>
+                </div>
+                <p class="ghg-pub-carbon__scope-desc">Emisi tidak langsung lain dari rantai nilai (rantai pasok, pelanggan, dll.).</p>
+              </div>
+
+              <div class="ghg-pub-carbon__reduce-card">
+                <div>
+                  <div class="small text-muted mb-1">Dibandingkan baseline 2019 (semua scope)</div>
+                  <span class="ghg-pub-carbon__reduce-val" t-esc="fmt_delta"/>
+                </div>
+                <span class="ghg-pub-carbon__reduce-badge" t-esc="fmt_reduction_pct"/>
+              </div>
+            </aside>
+
+            <main class="col-lg-8 ghg-pub-carbon__map-col">
+              <div class="ghg-pub-carbon__map-top">
+                <div class="ghg-pub-carbon__map-search" role="search">
+                  <span class="text-muted small">Peta cabang (operating unit). Titik memakai <strong>Geo latitude / longitude</strong> pada kontak cabang (Partner); jalan, kota, provinsi, negara di popup dan daftar.</span>
+                </div>
+              </div>
+              <div class="ghg-pub-carbon__map-sidebar" t-if="has_company and branch_locations">
+                <div class="ghg-pub-carbon__map-sidebar-title small text-muted text-uppercase">Cabang &amp; alamat</div>
+                <ul class="ghg-pub-carbon__branch-list list-unstyled mb-0">
+                  <t t-foreach="branch_locations" t-as="br" t-key="br['operating_unit_id']">
+                    <li class="ghg-pub-carbon__branch-item">
+                      <div class="fw-semibold" t-esc="br['display_name']"/>
+                      <div class="small text-muted ghg-pub-carbon__branch-addr" t-if="br['address_display']" t-esc="br['address_display']"/>
+                      <div class="small text-muted fst-italic" t-else="">Alamat kontak cabang belum diisi.</div>
+                      <div class="small mt-1">Total <strong t-esc="'%.2f' % br['tonne_total']"/> t CO₂e</div>
+                    </li>
+                  </t>
+                </ul>
+              </div>
+              <div class="ghg-pub-carbon__map-frame">
+                <div id="ghg-pub-carbon-map" class="ghg-pub-carbon__map-leaflet" title="Peta emisi per cabang"/>
+                <script type="application/json" id="ghg-pub-carbon-map-data"><t t-out="branch_map_json"/></script>
+              </div>
+              <p class="ghg-pub-carbon__footnote mb-0">
+                Angka diambil dari <strong>ghg.emission.items</strong> (net debit − kredit) per
+                <strong t-esc="company_name or 'perusahaan'"/> — tahun kalender
+                <strong t-esc="year"/>. Baseline perbandingan: total tahun 2019.
+                <t t-if="not has_company">
+                  Atur <strong>Company</strong> pada pengaturan Website agar data terisi.
+                </t>
+              </p>
+            </main>
+          </div>
+        </div>
+      </div>
+    </t>
+  </template>
+</odoo>

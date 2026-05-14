@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="menu_ghg_ringkasan_karbon" model="website.menu">
+      <field name="name">Ringkasan jejak karbon</field>
+      <field name="url">/ghg/ringkasan-karbon</field>
+      <field name="parent_id" ref="website.main_menu"/>
+      <field name="sequence" type="int">25</field>
+    </record>
+    <record id="menu_ghg_konsep_inventarisasi" model="website.menu">
+      <field name="name">Konsep inventarisasi karbon</field>
+      <field name="url">/ghg/konsep-inventarisasi-karbon</field>
+      <field name="page_id" ref="ghg_website.page_carbon_inventory_concepts"/>
+      <field name="parent_id" ref="website.main_menu"/>
+      <field name="sequence" type="int">26</field>
+    </record>
+  </data>
+</odoo>

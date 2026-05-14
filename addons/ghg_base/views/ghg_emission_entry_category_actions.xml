@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="action_ghg_emission_entry_category_1_1" model="ir.actions.act_window">
+            <field name="name">Category 1.1 — Stationary combustion</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_1'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_1')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a stationary combustion emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 1.1 (direct emissions from stationary combustion).</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_1_2" model="ir.actions.act_window">
+            <field name="name">Category 1.2 — Mobile combustion</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_2'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_2')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a mobile combustion emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 1.2 (direct emissions from mobile combustion).</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_1_3" model="ir.actions.act_window">
+            <field name="name">Category 1.3 — Process emissions</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_3'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_3')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a process emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 1.3 (direct process emissions and removals).</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_1_4" model="ir.actions.act_window">
+            <field name="name">Category 1.4 — Fugitive emissions</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_4'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_4')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a fugitive emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 1.4 (direct fugitive emissions).</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_1_5" model="ir.actions.act_window">
+            <field name="name">Category 1.5 — LULUCF</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_5'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_5')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a LULUCF emission or removal line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 1.5 (LULUCF).</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_1_bio" model="ir.actions.act_window">
+            <field name="name">Category 1 — Biomass CO2</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_1_bio'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_1_bio')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a biomass CO2 line</p>
+                <p>Entries are filtered to direct emissions in tonnes of CO2 from biomass (Category 1).</p>
+            </field>
+        </record>
+
+        <record id="action_ghg_emission_entry_cat2_imported_electricity" model="ir.actions.act_window">
+            <field name="name">Category 2.1 — Imported electricity</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_2_1'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_2_1')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an imported-electricity emission line</p>
+                <p>These entries use ISO 14064-1 Category 2.1 (indirect emissions from imported electricity). Choose facility, operating unit, and an electricity-type emission factor.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_2_2" model="ir.actions.act_window">
+            <field name="name">Category 2.2 — Imported energy (steam, heat…)</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_2_2'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_2_2')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an imported energy emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 2.2 (indirect emissions from imported energy other than electricity).</p>
+            </field>
+        </record>
+
+        <record id="action_ghg_emission_entry_category_3_1" model="ir.actions.act_window">
+            <field name="name">Category 3.1 — Upstream transport</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_3_1'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_3_1')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an upstream transport emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 3.1.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_3_2" model="ir.actions.act_window">
+            <field name="name">Category 3.2 — Downstream transport</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_3_2'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_3_2')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a downstream transport emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 3.2.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_3_3" model="ir.actions.act_window">
+            <field name="name">Category 3.3 — Employee commuting</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_3_3'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_3_3')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an employee commuting emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 3.3.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_3_4" model="ir.actions.act_window">
+            <field name="name">Category 3.4 — Client and visitor transport</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_3_4'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_3_4')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a client/visitor transport emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 3.4.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_3_5" model="ir.actions.act_window">
+            <field name="name">Category 3.5 — Business travel</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_3_5'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_3_5')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a business travel emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 3.5.</p>
+            </field>
+        </record>
+
+        <record id="action_ghg_emission_entry_category_4_1" model="ir.actions.act_window">
+            <field name="name">Category 4.1 — Purchased goods</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_4_1'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_4_1')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a purchased-goods emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 4.1.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_4_2" model="ir.actions.act_window">
+            <field name="name">Category 4.2 — Capital goods</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_4_2'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_4_2')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a capital goods emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 4.2.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_4_3" model="ir.actions.act_window">
+            <field name="name">Category 4.3 — Waste disposal</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_4_3'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_4_3')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a waste disposal emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 4.3.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_4_4" model="ir.actions.act_window">
+            <field name="name">Category 4.4 — Use of assets</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_4_4'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_4_4')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a use-of-assets emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 4.4.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_4_5" model="ir.actions.act_window">
+            <field name="name">Category 4.5 — Other services</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_4_5'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_4_5')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an other-services emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 4.5.</p>
+            </field>
+        </record>
+
+        <record id="action_ghg_emission_entry_category_5_1" model="ir.actions.act_window">
+            <field name="name">Category 5.1 — Product use stage</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_5_1'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_5_1')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a product use-stage emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 5.1.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_5_2" model="ir.actions.act_window">
+            <field name="name">Category 5.2 — Downstream leased assets</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_5_2'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_5_2')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add a downstream leased-assets emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 5.2.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_5_3" model="ir.actions.act_window">
+            <field name="name">Category 5.3 — End of life</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_5_3'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_5_3')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an end-of-life emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 5.3.</p>
+            </field>
+        </record>
+        <record id="action_ghg_emission_entry_category_5_4" model="ir.actions.act_window">
+            <field name="name">Category 5.4 — Investments</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_5_4'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_5_4')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add an investments-related emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 5.4.</p>
+            </field>
+        </record>
+
+        <record id="action_ghg_emission_entry_category_6_other" model="ir.actions.act_window">
+            <field name="name">Category 6 — Other indirect</field>
+            <field name="res_model">ghg.emission.entry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ghg_emission_entry_search"/>
+            <field name="domain" eval="[('category_id', '=', ref('ghg_base.emission_category_6_other'))]"/>
+            <field name="context" eval="{'default_category_id': ref('ghg_base.emission_category_6_other')}"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Add another indirect emission line</p>
+                <p>Entries are filtered to ISO 14064-1 Category 6 (other indirect GHG emissions).</p>
+            </field>
+        </record>
+    </data>
+</odoo>

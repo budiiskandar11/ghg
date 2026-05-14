@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_emission_factor_search" model="ir.ui.view">
+        <field name="name">ghg.emission.factor.search</field>
+        <field name="model">ghg.emission.factor</field>
+        <field name="arch" type="xml">
+            <search string="Emission factors">
+                <field name="name"/>
+                <field name="ipcc_sector_id"/>
+                <field name="category_id"/>
+                <field name="unit_id"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="IPCC sector" name="group_ipcc_sector" domain="[]" context="{'group_by': 'ipcc_sector_id'}"/>
+                    <filter string="Emission category" name="group_activity_category" domain="[]" context="{'group_by': 'category_id'}"/>
+                    <filter string="Unit of measure" name="group_uom" domain="[]" context="{'group_by': 'unit_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ghg_emission_factor_list" model="ir.ui.view">
+        <field name="name">ghg.emission.factor.list</field>
+        <field name="model">ghg.emission.factor</field>
+        <field name="arch" type="xml">
+            <list string="Emission factors">
+                <field name="name"/>
+                <field name="ipcc_sector_id" optional="show"/>
+                <field name="emission_type" optional="show"/>
+                <field name="category_id" optional="show"/>
+                <field name="unit_id"/>
+                <field name="density_kg_liter" optional="show"/>
+                <field name="ncv_factor" optional="show"/>
+                <field name="energy_tj_per_liter" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ghg_emission_factor_form" model="ir.ui.view">
+        <field name="name">ghg.emission.factor.form</field>
+        <field name="model">ghg.emission.factor</field>
+        <field name="arch" type="xml">
+            <form string="Emission factor">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            
+                            <field name="reference"/>
+                        </group>
+                        <group>
+                            <field name="emission_type"/>
+                            <field name="ipcc_sector_id"/>
+                            <field name="category_id" domain="[('active', '=', True)]"/>
+                            <field name="active" invisible="1"/>
+                            <field name="is_electricity"/>
+                        </group>
+                    </group>
+                    <group string="Parameters">
+                        <group>
+                            <field name="electricity_factor_id" invisible="not is_electricity"/>
+                            <field name="density_kg_liter" invisible="is_electricity"/>
+                            <field name="ncv_factor" invisible="is_electricity"/>
+                            <field name="energy_tj_per_liter" invisible="is_electricity" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="unit_id"/>
+                            <field name="national_emission_factor_kg_tj" invisible="is_electricity"/>
+                            
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Gas lines" name="gas_lines" invisible="is_electricity">
+                            <field name="line_ids" nolabel="1">
+                                <list string="Gas lines" editable="bottom">
+                                    <field name="emission_gas_id" domain="[('active', '=', True)]"/>
+                                    <field name="gwp_100_year" optional="show"/>
+                                    <field name="national_emission_factor_kg_tj"/>
+                                    <field name="travel_emission_factor_kg_km"/>
+                                    <field name="method"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ghg_emission_factor" model="ir.actions.act_window">
+        <field name="name">Emission factors</field>
+        <field name="res_model">ghg.emission.factor</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_emission_factor_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an emission factor</p>
+            <p>For fuels: set density (kg/L) and NCV (TJ/Gg); TJ/L is derived. Gas lines supply kg/TJ per gas and GWP.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_emission_items_search" model="ir.ui.view">
+        <field name="name">ghg.emission.items.search</field>
+        <field name="model">ghg.emission.items</field>
+        <field name="arch" type="xml">
+            <search string="Emission items">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="facility_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="source_id"/>
+                <field name="emission_category_id"/>
+                <field name="gas_id"/>
+                <field name="emission_factor_id"/>
+                <field name="vehicle_id"/>
+                <field name="emission_entry_id"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Date (month)" name="group_date_month" domain="[]" context="{'group_by': 'date:month'}"/>
+                    <filter string="Date" name="group_date" domain="[]" context="{'group_by': 'date'}"/>
+                    <filter string="Facility" name="group_facility" domain="[]" context="{'group_by': 'facility_id'}"/>
+                    <filter string="Company" name="group_company" domain="[]" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    <filter string="Gas" name="group_gas" domain="[]" context="{'group_by': 'gas_id'}"/>
+                    <filter string="Emission source" name="group_source" domain="[]" context="{'group_by': 'source_id'}"/>
+                    <filter string="Emission category" name="group_emission_category" domain="[]" context="{'group_by': 'emission_category_id'}"/>
+                    <filter string="Emission factor" name="group_factor" domain="[]" context="{'group_by': 'emission_factor_id'}"/>
+                    <filter string="Vehicle" name="group_vehicle" domain="[]" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Emission entry" name="group_entry" domain="[]" context="{'group_by': 'emission_entry_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ghg_emission_items_list" model="ir.ui.view">
+        <field name="name">ghg.emission.items.list</field>
+        <field name="model">ghg.emission.items</field>
+        <field name="arch" type="xml">
+            <list string="Emission items" multi_edit="1">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="facility_id" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="source_id" optional="hide"/>
+                <field name="emission_category_id" optional="show"/>
+                <field name="gas_id"/>
+                <field name="emission_factor_id" optional="hide"/>
+                <field name="vehicle_id" optional="hide"/>
+                <field name="emission_entry_id" optional="hide"/>
+                <field name="co2_e_debit" sum="CO2e (t CO2e)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ghg_emission_items_form" model="ir.ui.view">
+        <field name="name">ghg.emission.items.form</field>
+        <field name="model">ghg.emission.items</field>
+        <field name="arch" type="xml">
+            <form string="Emission item">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Description"/>
+                        <h1><field name="name" placeholder="e.g. Stationary combustion — CO2"/></h1>
+                    </div>
+                    <group>
+                        <group string="Links">
+                            <field name="date"/>
+                            <field name="facility_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="emission_entry_id"/>
+                        </group>
+                        <group string="Classification">
+                            <field name="source_id"/>
+                            <field name="vehicle_id"/>
+                            <field name="emission_category_id" domain="[('active', '=', True)]"/>
+                            <field name="gas_id" domain="[('active', '=', True)]"/>
+                            <field name="emission_factor_id" domain="['&amp;', ('active', '=', True), '|', ('category_id', '=', False), ('category_id', '=', emission_category_id)]"/>
+                        </group>
+                    </group>
+                    <group string="CO2e (tonnes CO2e)">
+                        <group>
+                            <field name="co2_e_debit"/>
+                        </group>
+                       
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ghg_emission_items_pivot" model="ir.ui.view">
+        <field name="name">ghg.emission.items.pivot</field>
+        <field name="model">ghg.emission.items</field>
+        <field name="arch" type="xml">
+            <pivot string="Emission items analysis">
+                <field name="date" interval="month" type="row"/>
+                <field name="gas_id" type="col"/>
+                <field name="co2_e_debit" type="measure"/>
+                <field name="co2_e_credit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_ghg_emission_items" model="ir.actions.act_window">
+        <field name="name">Emission items</field>
+        <field name="res_model">ghg.emission.items</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="search_view_id" ref="view_ghg_emission_items_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an emission item</p>
+            <p>Record a dated line with facility, gas, optional source, factor, entry link, and CO2e debit or credit. Use the pivot view to analyse totals by month and gas.</p>
+        </field>
+    </record>
+</odoo>

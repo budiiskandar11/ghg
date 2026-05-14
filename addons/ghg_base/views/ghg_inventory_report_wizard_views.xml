@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_inventory_report_wizard_form" model="ir.ui.view">
+        <field name="name">ghg.inventory.report.wizard.form</field>
+        <field name="model">ghg.inventory.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="GHG inventory statement">
+                <group>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="responsible_name"/>
+                        <field name="responsible_contact"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="facility_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <group string="Boundaries">
+                    <field name="organizational_boundaries" placeholder="Reference to organizational boundary document or summary"/>
+                    <field name="reporting_boundaries" placeholder="Reference to reporting boundary document or summary"/>
+                </group>
+                <footer>
+                    <button name="action_print_pdf" type="object" string="Print PDF" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ghg_inventory_report_wizard" model="ir.actions.act_window">
+        <field name="name">ISO 14064-1 inventory statement</field>
+        <field name="res_model">ghg.inventory.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

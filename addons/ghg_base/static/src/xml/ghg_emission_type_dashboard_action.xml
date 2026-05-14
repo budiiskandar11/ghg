@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ghg_base.GhgEmissionTypeDashboard">
+        <div class="o_ghg_et_dashboard h-100 flex-grow-1 w-100">
+            <div class="ghg-et-header">
+                <div>
+                    <h1>GHG — by emission type</h1>
+                    <p class="text-muted small mb-0">
+                        Net t CO₂e grouped by <strong>emission factor → emission type</strong> (electricity, fuel, rail, other).
+                        Separate from the main overview dashboard.
+                    </p>
+                </div>
+                <div class="ghg-et-filters">
+                    <label>From</label>
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.dateFrom" t-on-change="onDateFrom"/>
+                    <label>To</label>
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.dateTo" t-on-change="onDateTo"/>
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="loadData">Apply</button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="ghg-et-loading text-muted">Loading…</div>
+            </t>
+            <t t-elif="state.error">
+                <div class="ghg-et-error" t-esc="state.error"/>
+            </t>
+            <t t-elif="state.data">
+                <div class="ghg-et-summary card mb-3">
+                    <div class="card-body py-2 d-flex flex-wrap align-items-center gap-3">
+                        <span class="text-muted small">Total (period)</span>
+                        <span class="fs-4 fw-semibold text-primary" t-esc="formatTonne(state.data.total_co2e)"/>
+                        <span class="text-muted">t CO₂e</span>
+                    </div>
+                </div>
+
+                <div class="ghg-et-panels">
+                    <div class="ghg-et-panel card">
+                        <div class="card-body">
+                            <h2 class="h5 mb-3">Totals by emission type</h2>
+                            <t t-if="!state.data.totals_by_type.length">
+                                <p class="text-muted small mb-0">No data.</p>
+                            </t>
+                            <t t-else="">
+                                <div class="ghg-et-type-bars">
+                                    <t t-foreach="state.data.totals_by_type" t-as="row" t-key="row.key">
+                                        <div class="ghg-et-type-row">
+                                            <div class="ghg-et-type-label text-truncate" t-att-title="row.label" t-esc="row.label"/>
+                                            <div class="ghg-et-type-track">
+                                                <div t-attf-class="ghg-et-type-fill {{ typeColorClass(row.key) }}" t-attf-style="width: {{ row.bar_pct }}%;"/>
+                                            </div>
+                                            <div class="ghg-et-type-val font-monospace" t-esc="formatTonne(row.tonne)"/>
+                                            <div class="ghg-et-type-pct small text-muted" t-esc="`${row.pct}%`"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="ghg-et-panel card">
+                        <div class="card-body">
+                            <h2 class="h5 mb-2">By month (stacked)</h2>
+                            <p class="small text-muted mb-3">Each column is one calendar month; colours follow emission type.</p>
+                            <t t-if="!state.data.by_month.length">
+                                <p class="text-muted small mb-0">No months in range.</p>
+                            </t>
+                            <t t-else="">
+                                <div class="ghg-et-month-scroll">
+                                    <div class="ghg-et-month-chart">
+                                        <t t-foreach="state.data.by_month" t-as="mo" t-key="mo.key">
+                                            <div class="ghg-et-month-col">
+                                                <div class="ghg-et-month-bar-wrap" t-att-title="monthSeriesLabel(mo)">
+                                                    <div class="ghg-et-month-stack" t-attf-style="height: {{ mo.bar_pct }}%;">
+                                                        <t t-foreach="state.data.type_order" t-as="tk" t-key="mo.key + '-' + tk">
+                                                            <div t-if="this.stackSegPct(mo, tk) > 0"
+                                                                t-attf-class="ghg-et-seg {{ typeColorClass(tk) }}"
+                                                                t-attf-style="height: {{ this.stackSegPct(mo, tk) }}%;"
+                                                                t-att-title="this.formatSegTitle(mo, tk)"/>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                                <div class="ghg-et-month-label text-truncate" t-att-title="mo.key" t-esc="monthSeriesLabel(mo)"/>
+                                                <div class="ghg-et-month-val font-monospace small" t-esc="formatTonne(mo.total)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ghg-et-legend mt-3 d-flex flex-wrap gap-3 small">
+                                    <t t-foreach="this.legendRows()" t-as="leg" t-key="'leg-' + leg.key">
+                                        <span t-attf-class="ghg-et-legend-item {{ typeColorClass(leg.key) }}">
+                                            <span class="ghg-et-legend-dot"/>
+                                            <span t-esc="leg.label"/>
+                                        </span>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

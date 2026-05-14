@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_company_form_inherit_ghg_emission_hub" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.ghg.emission.hub</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="GHG" name="ghg_emission_hub">
+                    <group string="Emission entry hub">
+                        <field
+                            name="ghg_emission_hub_category_ids"
+                            colspan="2"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                    <p class="text-muted" colspan="2">
+                        Categories must also have <strong>Show in emission hub menu</strong> enabled
+                        on the emission category master.
+                        If you add categories here, only those (among the enabled ones) are shown for this company.
+                        Leave empty to use only the per-category toggle (no company-specific list).
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

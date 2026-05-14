@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+    <menuitem id="menu_ghg_root" name="GHG emissions" sequence="55" groups="base.group_user"/>
+    <menuitem
+        id="menu_ghg_dashboard"
+        name="Dashboard"
+        parent="menu_ghg_root"
+        action="action_ghg_dashboard"
+        sequence="1"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_type_dashboard"
+        name="Dashboard — emission type"
+        parent="menu_ghg_root"
+        action="action_ghg_emission_type_dashboard"
+        sequence="2"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_category_entry_kpis"
+        name="Category entry KPIs"
+        parent="menu_ghg_root"
+        action="action_ghg_category_entry_dashboard_hub"
+        sequence="3"
+        groups="base.group_user"
+    />
+    <menuitem id="menu_ghg_inventory" name="Inventory" parent="menu_ghg_root" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_ghg_reporting" name="Reporting" parent="menu_ghg_root" sequence="20" groups="base.group_user"/>
+    <menuitem id="menu_ghg_master" name="Configuration" parent="menu_ghg_root" sequence="90" groups="base.group_user"/>
+
+    <menuitem
+        id="menu_ghg_configuration_system"
+        name="System configuration"
+        parent="menu_ghg_master"
+        sequence="10"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_configuration_company"
+        name="Company configuration"
+        parent="menu_ghg_master"
+        sequence="20"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="menu_ghg_emission_entry"
+        name="Emission entries"
+        parent="menu_ghg_inventory"
+        action="action_ghg_emission_entry"
+        sequence="10"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_items"
+        name="Emission items"
+        parent="menu_ghg_inventory"
+        action="action_ghg_emission_items"
+        sequence="40"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="menu_ghg_inventory_report_wizard"
+        name="ISO 14064-1 statement (PDF)"
+        parent="menu_ghg_reporting"
+        action="action_ghg_inventory_report_wizard"
+        sequence="10"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_items_analysis"
+        name="Emission items (analysis)"
+        parent="menu_ghg_reporting"
+        action="action_ghg_emission_items"
+        sequence="20"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="menu_ghg_emission_section"
+        name="Emission sections"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_emission_section"
+        sequence="10"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_ipcc_sector"
+        name="IPCC"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_ipcc_sector"
+        sequence="20"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_gas"
+        name="GWP"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_emission_gas"
+        sequence="30"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_category"
+        name="Emission categories"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_emission_category"
+        sequence="40"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_train_travel_distance"
+        name="Train travel distance"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_train_travel_distance"
+        sequence="50"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_factor"
+        name="Emission factors"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_emission_factor"
+        sequence="60"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_emission_source"
+        name="Emission sources"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_emission_source"
+        sequence="70"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="menu_ghg_factor_price_fuel"
+        name="Factor prices - Fuel"
+        parent="menu_ghg_configuration_company"
+        action="action_ghg_factor_price_fuel"
+        sequence="10"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_factor_price_electricity"
+        name="Factor prices - Electricity"
+        parent="menu_ghg_configuration_company"
+        action="action_ghg_factor_price_electricity"
+        sequence="20"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_asset_vehicle_tag"
+        name="Vehicle tags"
+        parent="menu_ghg_configuration_company"
+        action="action_ghg_asset_vehicle_tag"
+        sequence="25"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_asset_vehicle"
+        name="Vehicles"
+        parent="menu_ghg_configuration_company"
+        action="action_ghg_asset_vehicle"
+        sequence="30"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_facility"
+        name="Facilities"
+        parent="menu_ghg_configuration_company"
+        action="action_ghg_facility"
+        sequence="40"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_ghg_operating_unit"
+        name="Operating unit"
+        parent="menu_ghg_configuration_company"
+        action="operating_unit.action_operating_unit_tree"
+        sequence="50"
+        groups="operating_unit.group_multi_operating_unit"
+    />
+    </data>
+</odoo>

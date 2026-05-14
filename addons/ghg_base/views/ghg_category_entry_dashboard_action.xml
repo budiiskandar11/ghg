@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_ghg_category_entry_dashboard_hub" model="ir.actions.client">
+        <field name="name">GHG — Category entry KPIs</field>
+        <field name="tag">ghg_base.GhgCategoryDashboardHub</field>
+    </record>
+</odoo>

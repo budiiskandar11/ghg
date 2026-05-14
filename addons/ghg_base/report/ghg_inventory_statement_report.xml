@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_ghg_inventory_landscape" model="report.paperformat">
+        <field name="name">GHG inventory landscape A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ghg_inventory_statement" model="ir.actions.report">
+        <field name="name">GHG inventory statement (ISO 14064-1)</field>
+        <field name="model">ghg.inventory.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ghg_base.report_inventory_statement_document</field>
+        <field name="report_file">ghg_base.report_inventory_statement_document</field>
+        <field name="paperformat_id" ref="ghg_base.paperformat_ghg_inventory_landscape"/>
+    </record>
+
+    <template id="report_inventory_statement_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lines" t-value="doc.get_statement_lines()"/>
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; font-size: 9px;">
+                    <h2 style="text-align:center;margin-bottom:8px;">Greenhouse gas emissions report</h2>
+                    <table style="width:100%;margin-bottom:10px;border-collapse:collapse;">
+                        <tr>
+                            <td style="padding:2px 4px;"><strong>Reporting company:</strong></td>
+                            <td style="padding:2px 4px;"><span t-out="doc.company_id.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:2px 4px;"><strong>Person or entity responsible for the report:</strong></td>
+                            <td style="padding:2px 4px;">
+                                <span t-out="doc.responsible_name or ''"/>
+                                <t t-if="doc.responsible_contact"> — <span t-out="doc.responsible_contact"/></t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:2px 4px;"><strong>Reporting period covered:</strong></td>
+                            <td style="padding:2px 4px;">
+                                From <span t-out="doc.date_from"/> To <span t-out="doc.date_to"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:2px 4px;vertical-align:top;"><strong>Organizational boundaries:</strong></td>
+                            <td style="padding:2px 4px;"><span t-out="doc.organizational_boundaries or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:2px 4px;vertical-align:top;"><strong>Reporting boundaries:</strong></td>
+                            <td style="padding:2px 4px;"><span t-out="doc.reporting_boundaries or ''"/></td>
+                        </tr>
+                    </table>
+                    <table style="width:100%;border-collapse:collapse;border:1px solid #333;">
+                        <thead>
+                            <tr style="background-color:#f0f0f0;">
+                                <th rowspan="2" style="border:1px solid #333;padding:3px;text-align:left;width:18%;">Emissions</th>
+                                <th rowspan="2" style="border:1px solid #333;padding:3px;text-align:left;width:14%;">Notes</th>
+                                <th rowspan="2" style="border:1px solid #333;padding:3px;text-align:right;width:7%;">Total (t CO2e)</th>
+                                <th colspan="7" style="border:1px solid #333;padding:3px;text-align:center;">Individual gas breakdown (GWP)</th>
+                                <th rowspan="2" style="border:1px solid #333;padding:3px;text-align:right;width:6%;">Quantitative uncertainty (%)</th>
+                                <th rowspan="2" style="border:1px solid #333;padding:3px;text-align:center;width:5%;">Qualitative uncertainty</th>
+                            </tr>
+                            <tr style="background-color:#f8f8f8;font-size:8px;">
+                                <th style="border:1px solid #333;padding:2px;">CO2 (GWP 1)</th>
+                                <th style="border:1px solid #333;padding:2px;">CH4 (30)</th>
+                                <th style="border:1px solid #333;padding:2px;">N2O (265)</th>
+                                <th style="border:1px solid #333;padding:2px;">HFCs (5000)</th>
+                                <th style="border:1px solid #333;padding:2px;">PFCs (4000)</th>
+                                <th style="border:1px solid #333;padding:2px;">SF6 (23500)</th>
+                                <th style="border:1px solid #333;padding:2px;">NF3 (16100)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="lines" t-as="line">
+                                <t t-if="line['type'] == 'section'">
+                                    <tr>
+                                        <td colspan="12" style="border:1px solid #333;padding:4px;font-weight:bold;background:#e8e8e8;">
+                                            <span t-out="line['title']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td style="border:1px solid #333;padding:3px;vertical-align:top;"><span t-out="line['label']"/></td>
+                                        <td style="border:1px solid #333;padding:3px;vertical-align:top;font-size:8px;"><span t-out="line.get('notes') or ''"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('total') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('co2') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('ch4') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('n2o') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('hfc') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('pfc') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('sf6') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('nf3') or 0.0"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:right;"><span t-out="line.get('unc_q')"/></td>
+                                        <td style="border:1px solid #333;padding:3px;text-align:center;"><span t-out="line.get('unc_qual') or ''"/></td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

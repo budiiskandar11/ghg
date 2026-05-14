@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ghg_base.GhgEmissionEntryHub">
+        <div class="o_ghg_emission_hub d-flex flex-column flex-grow-1 h-100 overflow-hidden">
+            <div class="d-flex flex-grow-1 flex-shrink-1 overflow-hidden o_ghg_emission_hub_row">
+                <nav class="o_ghg_emission_hub_nav flex-shrink-0 border-end bg-view overflow-auto">
+                    <div class="p-2 border-bottom small text-muted" t-esc="title"/>
+                    <t t-if="sections and sections.length">
+                        <t t-foreach="sections" t-as="sec" t-key="sec_index">
+                            <section class="o_ghg_emission_hub_section">
+                                <div class="o_ghg_emission_hub_section_title px-2 pt-3 pb-1 text-uppercase small fw-bold text-muted" t-esc="sec.name"/>
+                                <div class="o_ghg_emission_hub_section_items">
+                                    <t t-foreach="sec.items" t-as="item" t-key="item.action">
+                                        <button
+                                            type="button"
+                                            class="o_ghg_emission_hub_link btn btn-link text-start w-100 py-1 px-2 rounded-0 text-decoration-none"
+                                            t-att-class="{'active fw-semibold': state.selectedAction === item.action}"
+                                            t-on-click="() => this.selectCategory(item)"
+                                        >
+                                            <span t-esc="item.name"/>
+                                        </button>
+                                    </t>
+                                </div>
+                            </section>
+                        </t>
+                    </t>
+                    <div t-else="" class="p-3 small text-muted o_ghg_emission_hub_empty" t-esc="emptyNavMessage"/>
+                </nav>
+                <main class="o_ghg_emission_hub_main flex-grow-1 flex-shrink-1 d-flex flex-column overflow-hidden bg-view">
+                    <t t-if="state.loadingView">
+                        <div class="p-4 text-muted">Loading…</div>
+                    </t>
+                    <t t-elif="state.viewError">
+                        <div class="p-4 text-danger" t-esc="state.viewError"/>
+                    </t>
+                    <t t-elif="state.viewProps">
+                        <div class="o_ghg_emission_hub_view_wrap flex-grow-1 flex-shrink-1 overflow-auto">
+                            <View t-key="state.selectedAction" t-props="state.viewProps"/>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="p-4 text-muted">Select a category on the left.</div>
+                    </t>
+                </main>
+            </div>
+        </div>
+    </t>
+</templates>

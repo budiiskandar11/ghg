@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        100-year GWP values from IPCC assessment reports (relative to CO2 = 1).
+        AR4 ≈ Fourth Assessment Report (2007), AR5 (2013), AR6 (2021).
+        Methane (fossil): AR4 value not split in source table — 25 used for AR4 row;
+        adjust per national inventory if required.
+    -->
+    <data noupdate="1">
+        <!-- Carbon dioxide CO2: 1 / 1 / 1 -->
+        <record id="gas_co2_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">10</field>
+            <field name="code">CO2_AR4_100</field>
+            <field name="symbol">CO2</field>
+            <field name="name">Carbon dioxide</field>
+            <field name="gwp_value" eval="1.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">IPCC AR4 (2007), 100-year GWP.</field>
+        </record>
+        <record id="gas_co2_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">11</field>
+            <field name="code">CO2_AR5_100</field>
+            <field name="symbol">CO2</field>
+            <field name="name">Carbon dioxide</field>
+            <field name="gwp_value" eval="1.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_co2_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">12</field>
+            <field name="code">CO2_AR6_100</field>
+            <field name="symbol">CO2</field>
+            <field name="name">Carbon dioxide</field>
+            <field name="gwp_value" eval="1.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- Methane (non-fossil) CH4: 25 / 28 / 27.2 -->
+        <record id="gas_ch4_nonfossil_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">20</field>
+            <field name="code">CH4_NONFOSSIL_AR4_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (non-fossil)</field>
+            <field name="gwp_value" eval="25.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">IPCC AR4 (2007), 100-year GWP.</field>
+        </record>
+        <record id="gas_ch4_nonfossil_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">21</field>
+            <field name="code">CH4_NONFOSSIL_AR5_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (non-fossil)</field>
+            <field name="gwp_value" eval="28.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_ch4_nonfossil_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">22</field>
+            <field name="code">CH4_NONFOSSIL_AR6_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (non-fossil)</field>
+            <field name="gwp_value" eval="27.2"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- Methane (fossil) CH4: AR4 not in source — 25; AR5 30; AR6 29.8 -->
+        <record id="gas_ch4_fossil_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">30</field>
+            <field name="code">CH4_FOSSIL_AR4_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (fossil)</field>
+            <field name="gwp_value" eval="25.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">AR4 table: value not split fossil/non-fossil in source; 25 used. Verify against national inventory.</field>
+        </record>
+        <record id="gas_ch4_fossil_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">31</field>
+            <field name="code">CH4_FOSSIL_AR5_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (fossil)</field>
+            <field name="gwp_value" eval="30.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_ch4_fossil_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">32</field>
+            <field name="code">CH4_FOSSIL_AR6_100</field>
+            <field name="symbol">CH4</field>
+            <field name="name">Methane (fossil)</field>
+            <field name="gwp_value" eval="29.8"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- Nitrous oxide N2O: 298 / 265 / 273 -->
+        <record id="gas_n2o_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">40</field>
+            <field name="code">N2O_AR4_100</field>
+            <field name="symbol">N2O</field>
+            <field name="name">Nitrous oxide</field>
+            <field name="gwp_value" eval="298.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">IPCC AR4 (2007), 100-year GWP.</field>
+        </record>
+        <record id="gas_n2o_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">41</field>
+            <field name="code">N2O_AR5_100</field>
+            <field name="symbol">N2O</field>
+            <field name="name">Nitrous oxide</field>
+            <field name="gwp_value" eval="265.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_n2o_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">42</field>
+            <field name="code">N2O_AR6_100</field>
+            <field name="symbol">N2O</field>
+            <field name="name">Nitrous oxide</field>
+            <field name="gwp_value" eval="273.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- Sulfur hexafluoride SF6: 22800 / 23500 / 24300 -->
+        <record id="gas_sf6_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">50</field>
+            <field name="code">SF6_AR4_100</field>
+            <field name="symbol">SF6</field>
+            <field name="name">Sulfur hexafluoride</field>
+            <field name="gwp_value" eval="22800.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">IPCC AR4 (2007), 100-year GWP.</field>
+        </record>
+        <record id="gas_sf6_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">51</field>
+            <field name="code">SF6_AR5_100</field>
+            <field name="symbol">SF6</field>
+            <field name="name">Sulfur hexafluoride</field>
+            <field name="gwp_value" eval="23500.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_sf6_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">52</field>
+            <field name="code">SF6_AR6_100</field>
+            <field name="symbol">SF6</field>
+            <field name="name">Sulfur hexafluoride</field>
+            <field name="gwp_value" eval="24300.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- Nitrogen trifluoride NF3: 17200 / 16100 / 17400 -->
+        <record id="gas_nf3_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">60</field>
+            <field name="code">NF3_AR4_100</field>
+            <field name="symbol">NF3</field>
+            <field name="name">Nitrogen trifluoride</field>
+            <field name="gwp_value" eval="17200.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">IPCC AR4 (2007), 100-year GWP.</field>
+        </record>
+        <record id="gas_nf3_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">61</field>
+            <field name="code">NF3_AR5_100</field>
+            <field name="symbol">NF3</field>
+            <field name="name">Nitrogen trifluoride</field>
+            <field name="gwp_value" eval="16100.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">IPCC AR5 (2013), 100-year GWP.</field>
+        </record>
+        <record id="gas_nf3_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">62</field>
+            <field name="code">NF3_AR6_100</field>
+            <field name="symbol">NF3</field>
+            <field name="name">Nitrogen trifluoride</field>
+            <field name="gwp_value" eval="17400.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">IPCC AR6 (2021), 100-year GWP.</field>
+        </record>
+
+        <!-- HFC blends (100-year GWP; AR4 / AR5 / AR6 columns per supplied table) -->
+        <!-- HFC-134a (R-134a): 1430 / 1300 / 1530 -->
+        <record id="gas_hfc134a_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">70</field>
+            <field name="code">HFC134A_AR4_100</field>
+            <field name="symbol">R-134a</field>
+            <field name="name">HFC-134a (R-134a)</field>
+            <field name="gwp_value" eval="1430.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">100-year GWP, AR4 (2007) column.</field>
+        </record>
+        <record id="gas_hfc134a_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">71</field>
+            <field name="code">HFC134A_AR5_100</field>
+            <field name="symbol">R-134a</field>
+            <field name="name">HFC-134a (R-134a)</field>
+            <field name="gwp_value" eval="1300.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">100-year GWP, AR5 (2013) column.</field>
+        </record>
+        <record id="gas_hfc134a_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">72</field>
+            <field name="code">HFC134A_AR6_100</field>
+            <field name="symbol">R-134a</field>
+            <field name="name">HFC-134a (R-134a)</field>
+            <field name="gwp_value" eval="1530.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">100-year GWP, AR6 (2021) column.</field>
+        </record>
+
+        <!-- HFC-32 (R-32): parsed as 675 / 677 / 771 from source string -->
+        <record id="gas_hfc32_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">80</field>
+            <field name="code">HFC32_AR4_100</field>
+            <field name="symbol">R-32</field>
+            <field name="name">HFC-32 (R-32)</field>
+            <field name="gwp_value" eval="675.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">100-year GWP, AR4 column. Verify against your national / IPCC table.</field>
+        </record>
+        <record id="gas_hfc32_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">81</field>
+            <field name="code">HFC32_AR5_100</field>
+            <field name="symbol">R-32</field>
+            <field name="name">HFC-32 (R-32)</field>
+            <field name="gwp_value" eval="677.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">100-year GWP, AR5 column.</field>
+        </record>
+        <record id="gas_hfc32_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">82</field>
+            <field name="code">HFC32_AR6_100</field>
+            <field name="symbol">R-32</field>
+            <field name="name">HFC-32 (R-32)</field>
+            <field name="gwp_value" eval="771.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">100-year GWP, AR6 column per supplied table (771). IPCC AR6 table often cites 677 for R-32 — adjust if your inventory requires the official AR6 value.</field>
+        </record>
+
+        <!-- HFC-125 (R-125): 3500 / 3170 / 3740 -->
+        <record id="gas_hfc125_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">90</field>
+            <field name="code">HFC125_AR4_100</field>
+            <field name="symbol">R-125</field>
+            <field name="name">HFC-125 (R-125)</field>
+            <field name="gwp_value" eval="3500.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">100-year GWP, AR4 column.</field>
+        </record>
+        <record id="gas_hfc125_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">91</field>
+            <field name="code">HFC125_AR5_100</field>
+            <field name="symbol">R-125</field>
+            <field name="name">HFC-125 (R-125)</field>
+            <field name="gwp_value" eval="3170.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">100-year GWP, AR5 column.</field>
+        </record>
+        <record id="gas_hfc125_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">92</field>
+            <field name="code">HFC125_AR6_100</field>
+            <field name="symbol">R-125</field>
+            <field name="name">HFC-125 (R-125)</field>
+            <field name="gwp_value" eval="3740.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">100-year GWP, AR6 column.</field>
+        </record>
+
+        <!-- HFC-143a (R-143a): 4470 / 4800 / 5810 -->
+        <record id="gas_hfc143a_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">100</field>
+            <field name="code">HFC143A_AR4_100</field>
+            <field name="symbol">R-143a</field>
+            <field name="name">HFC-143a (R-143a)</field>
+            <field name="gwp_value" eval="4470.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">100-year GWP, AR4 column.</field>
+        </record>
+        <record id="gas_hfc143a_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">101</field>
+            <field name="code">HFC143A_AR5_100</field>
+            <field name="symbol">R-143a</field>
+            <field name="name">HFC-143a (R-143a)</field>
+            <field name="gwp_value" eval="4800.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">100-year GWP, AR5 column.</field>
+        </record>
+        <record id="gas_hfc143a_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">102</field>
+            <field name="code">HFC143A_AR6_100</field>
+            <field name="symbol">R-143a</field>
+            <field name="name">HFC-143a (R-143a)</field>
+            <field name="gwp_value" eval="5810.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">100-year GWP, AR6 column.</field>
+        </record>
+
+        <!-- HFC-152a (R-152a): 124 / 138 / 164 -->
+        <record id="gas_hfc152a_ar4_100" model="ghg.emission.gas">
+            <field name="sequence">110</field>
+            <field name="code">HFC152A_AR4_100</field>
+            <field name="symbol">R-152a</field>
+            <field name="name">HFC-152a (R-152a)</field>
+            <field name="gwp_value" eval="124.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar4</field>
+            <field name="notes">100-year GWP, AR4 column.</field>
+        </record>
+        <record id="gas_hfc152a_ar5_100" model="ghg.emission.gas">
+            <field name="sequence">111</field>
+            <field name="code">HFC152A_AR5_100</field>
+            <field name="symbol">R-152a</field>
+            <field name="name">HFC-152a (R-152a)</field>
+            <field name="gwp_value" eval="138.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar5</field>
+            <field name="notes">100-year GWP, AR5 column.</field>
+        </record>
+        <record id="gas_hfc152a_ar6_100" model="ghg.emission.gas">
+            <field name="sequence">112</field>
+            <field name="code">HFC152A_AR6_100</field>
+            <field name="symbol">R-152a</field>
+            <field name="name">HFC-152a (R-152a)</field>
+            <field name="gwp_value" eval="164.0"/>
+            <field name="time_horizon_years">100</field>
+            <field name="assessment_report">ar6</field>
+            <field name="notes">100-year GWP, AR6 column.</field>
+        </record>
+    </data>
+</odoo>

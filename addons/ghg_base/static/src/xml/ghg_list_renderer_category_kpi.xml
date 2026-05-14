@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ListRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class,'o_list_renderer')]" position="before">
+            <GhgCategoryEntryKpiBanner
+                t-if="props.list and props.list.resModel === 'ghg.emission.entry' and props.list.context and props.list.context.default_category_id"
+                list="props.list"
+            />
+        </xpath>
+    </t>
+</templates>

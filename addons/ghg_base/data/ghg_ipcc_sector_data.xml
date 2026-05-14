@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ghg_ipcc_sector_energy" model="ghg.ipcc.sector">
+            <field name="code">ENERGY</field>
+            <field name="sequence">10</field>
+            <field name="name">Energi</field>
+            <field name="description">Emisi dari penggunaan bahan bakar fosil di sektor transportasi, industri, pembangkit listrik, dan rumah tangga.</field>
+        </record>
+        <record id="ghg_ipcc_sector_ippu" model="ghg.ipcc.sector">
+            <field name="code">IPPU</field>
+            <field name="sequence">20</field>
+            <field name="name">IPPU (Industrial Processes and Product Use)</field>
+            <field name="description">Emisi yang dihasilkan dari proses industri dan penggunaan produk.</field>
+        </record>
+        <record id="ghg_ipcc_sector_folu" model="ghg.ipcc.sector">
+            <field name="code">FOLU</field>
+            <field name="sequence">30</field>
+            <field name="name">FOLU (Forestry and Other Land Use)</field>
+            <field name="description">Emisi akibat perubahan tata guna lahan, kehutanan, dan kebakaran hutan.</field>
+        </record>
+        <record id="ghg_ipcc_sector_agriculture" model="ghg.ipcc.sector">
+            <field name="code">AGRICULTURE</field>
+            <field name="sequence">40</field>
+            <field name="name">Pertanian</field>
+            <field name="description">Emisi dari pengelolaan tanah, budidaya padi, dan peternakan (fermentasi enterik).</field>
+        </record>
+        <record id="ghg_ipcc_sector_waste" model="ghg.ipcc.sector">
+            <field name="code">WASTE</field>
+            <field name="sequence">50</field>
+            <field name="name">Limbah</field>
+            <field name="description">Emisi dari pengelolaan sampah padat, limbah cair domestik, dan industri.</field>
+        </record>
+    </data>
+</odoo>

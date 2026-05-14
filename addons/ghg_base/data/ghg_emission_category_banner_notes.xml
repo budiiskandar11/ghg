@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate=0 so default banner notes apply on upgrade (master category data is noupdate=1). -->
+    <data noupdate="0">
+        <record id="emission_category_2_1" model="ghg.activity.category">
+            <field name="entry_form_banner_note">Use an electricity-type emission factor, then sync emission items from the factor.</field>
+        </record>
+        <record id="emission_category_3_5" model="ghg.activity.category">
+            <field name="entry_form_banner_note">Select travel mode; for train, pick a route when you record rail distance from the master list.</field>
+        </record>
+    </data>
+</odoo>

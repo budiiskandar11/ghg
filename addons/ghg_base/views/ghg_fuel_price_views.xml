@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_fuel_price_search" model="ir.ui.view">
+        <field name="name">ghg.factor.price.search</field>
+        <field name="model">ghg.factor.price</field>
+        <field name="arch" type="xml">
+            <search string="Factor prices">
+                <field name="name"/>
+                <field name="operating_unit_id"/>
+                <field name="emission_factor_id"/>
+                <field name="fuel_note"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Operating unit" name="group_ou" domain="[]" context="{'group_by': 'operating_unit_id'}"/>
+                    <filter string="Emission factor" name="group_factor" domain="[]" context="{'group_by': 'emission_factor_id'}"/>
+                    <filter string="Valid from (month)" name="group_from" domain="[]" context="{'group_by': 'date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ghg_fuel_price_list" model="ir.ui.view">
+        <field name="name">ghg.factor.price.list</field>
+        <field name="model">ghg.factor.price</field>
+        <field name="arch" type="xml">
+            <list string="Factor prices">
+                <field name="operating_unit_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="emission_factor_id"/>
+                <field name="fuel_note" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to" optional="show"/>
+                <field name="uom_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price" widget="monetary"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ghg_fuel_price_form" model="ir.ui.view">
+        <field name="name">ghg.factor.price.form</field>
+        <field name="model">ghg.factor.price</field>
+        <field name="arch" type="xml">
+            <form string="Factor price">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="operating_unit_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="emission_factor_id" domain="[('active', '=', True), ('emission_type', 'in', ['fuel', 'electricity'])]"/>
+                            <field name="fuel_note" placeholder="Optional detail (depot, contract, etc.)"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="uom_id"/>
+                            <field name="price" widget="monetary"/>
+                            <field name="active"/>
+                            <field name="company_id" invisible="0"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ghg_factor_price" model="ir.actions.act_window">
+        <field name="name">Factor prices</field>
+        <field name="res_model">ghg.factor.price</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_fuel_price_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a reference factor price</p>
+            <p>Store price references per operating unit (branch), linked to emission factors (fuel/electricity) and validity period. Currency follows the operating unit company.</p>
+        </field>
+    </record>
+
+    <record id="action_ghg_factor_price_fuel" model="ir.actions.act_window">
+        <field name="name">Factor prices - Fuel</field>
+        <field name="res_model">ghg.factor.price</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_fuel_price_search"/>
+        <field name="domain">[('emission_factor_id.emission_type', '=', 'fuel')]</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+
+    <record id="action_ghg_factor_price_electricity" model="ir.actions.act_window">
+        <field name="name">Factor prices - Electricity</field>
+        <field name="res_model">ghg.factor.price</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_fuel_price_search"/>
+        <field name="domain">[('emission_factor_id.emission_type', '=', 'electricity')]</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>

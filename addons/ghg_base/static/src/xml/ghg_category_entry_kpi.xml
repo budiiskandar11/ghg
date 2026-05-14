@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ghg_base.GhgCategoryEntryKpiContent">
+        <div class="o_ghg_cat_entry_kpi card border-0 shadow-sm">
+            <div class="card-body py-3 px-3">
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+                    <div>
+                        <h2 class="h6 mb-1 text-primary" t-if="state.data?.category" t-esc="state.data.category.name"/>
+                        <p class="small text-muted mb-0" t-if="state.data?.period">
+                            <span t-esc="state.data.period.from"/> → <span t-esc="state.data.period.to"/>
+                            · <span t-esc="formatTonne(state.data.total_co2e)"/> t CO₂e
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <label class="small text-muted mb-0">From</label>
+                        <input type="date" class="form-control form-control-sm" style="width:11rem"
+                            t-att-value="state.dateFrom" t-on-change="onDateFrom"/>
+                        <label class="small text-muted mb-0">To</label>
+                        <input type="date" class="form-control form-control-sm" style="width:11rem"
+                            t-att-value="state.dateTo" t-on-change="onDateTo"/>
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="loadData">Apply</button>
+                    </div>
+                </div>
+
+                <t t-if="state.loading">
+                    <div class="text-muted small py-2">Loading…</div>
+                </t>
+                <t t-elif="state.error">
+                    <div class="text-danger small" t-esc="state.error"/>
+                </t>
+                <t t-elif="state.data">
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <h3 class="h6 text-muted text-uppercase small mb-2">By month</h3>
+                            <t t-if="!state.data.by_month.length">
+                                <p class="text-muted small mb-0">No rows in range.</p>
+                            </t>
+                            <t t-else="">
+                                <div class="o_ghg_cat_kpi-scroll">
+                                    <div class="o_ghg_cat_kpi-months d-flex align-items-end gap-1">
+                                        <t t-foreach="state.data.by_month" t-as="mo" t-key="mo.key">
+                                            <div class="o_ghg_cat_kpi-month-col text-center">
+                                                <div class="o_ghg_cat_kpi-month-wrap" t-att-title="monthLabel(mo)">
+                                                    <div class="o_ghg_cat_kpi-month-bar" t-attf-style="height: {{ mo.bar_pct }}%;"/>
+                                                </div>
+                                                <div class="o_ghg_cat_kpi-month-lbl text-truncate" t-att-title="monthLabel(mo)" t-esc="monthLabel(mo)"/>
+                                                <div class="o_ghg_cat_kpi-month-val font-monospace small" t-esc="formatTonne(mo.total)"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="col-lg-6">
+                            <h3 class="h6 text-muted text-uppercase small mb-2">By operating unit</h3>
+                            <t t-if="!state.data.by_operating_unit.length">
+                                <p class="text-muted small mb-0">No operating units in range.</p>
+                            </t>
+                            <t t-else="">
+                                <div class="o_ghg_cat_kpi-ou-rows d-flex flex-column gap-2">
+                                    <t t-foreach="state.data.by_operating_unit" t-as="ou" t-key="ou.id or 'none'">
+                                        <div class="o_ghg_cat_kpi-ou-row">
+                                            <div class="o_ghg_cat_kpi-ou-name text-truncate small" t-att-title="ou.name" t-esc="ou.name"/>
+                                            <div class="o_ghg_cat_kpi-ou-track">
+                                                <div class="o_ghg_cat_kpi-ou-fill" t-attf-style="width: {{ ou.bar_pct }}%;"/>
+                                            </div>
+                                            <div class="o_ghg_cat_kpi-ou-val font-monospace small" t-esc="formatTonne(ou.total)"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <t t-if="showMonthOuMatrix()">
+                        <hr class="my-3"/>
+                        <h3 class="h6 text-muted text-uppercase small mb-2">By month × operating unit (t CO₂e)</h3>
+                        <div class="o_ghg_cat_kpi-matrix-scroll">
+                            <table class="table table-sm table-bordered mb-0 o_ghg_cat_kpi-matrix">
+                                <thead>
+                                    <tr>
+                                        <th class="o_ghg_cat_kpi-matrix-sticky text-nowrap">Operating unit</th>
+                                        <t t-foreach="state.data.months" t-as="mk" t-key="mk">
+                                            <th class="text-end text-nowrap font-monospace small" t-esc="monthKeyLabel(mk)"/>
+                                        </t>
+                                        <th class="text-end text-nowrap font-monospace small">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.data.by_operating_unit" t-as="ou" t-key="ou.id !== undefined and ou.id !== false ? ou.id : 'none'">
+                                        <tr>
+                                            <td class="o_ghg_cat_kpi-matrix-sticky text-truncate small" t-att-title="ou.name" t-esc="ou.name"/>
+                                            <t t-foreach="state.data.months" t-as="mk" t-key="(ou.id !== undefined ? ou.id : 'x') + '-' + mk">
+                                                <td class="text-end font-monospace small" t-esc="formatTonne(ouCellTonnes(ou, mk))"/>
+                                            </t>
+                                            <td class="text-end font-monospace small fw-semibold" t-esc="formatTonne(ou.total)"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot class="table-light">
+                                    <tr>
+                                        <td class="o_ghg_cat_kpi-matrix-sticky fw-semibold small">Total</td>
+                                        <t t-foreach="state.data.months" t-as="mk" t-key="'colsum-' + mk">
+                                            <td class="text-end font-monospace small fw-semibold" t-esc="formatTonne(monthColTotal(mk))"/>
+                                        </t>
+                                        <td class="text-end font-monospace fw-bold" t-esc="formatTonne(state.data.total_co2e)"/>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-if="hasExtraSeries()">
+                        <hr class="my-3"/>
+                        <h3 class="h6 text-muted text-uppercase small mb-2" t-esc="state.data.extra.title"/>
+                        <div class="o_ghg_cat_kpi-scroll">
+                            <div class="o_ghg_cat_kpi-months d-flex align-items-end gap-1">
+                                <t t-foreach="state.data.extra.months" t-as="mk" t-key="mk">
+                                    <div class="o_ghg_cat_kpi-month-col text-center">
+                                        <div class="o_ghg_cat_kpi-month-wrap" t-att-title="mk">
+                                            <div class="o_ghg_cat_kpi-month-stack" t-attf-style="height: {{ extraStackBarPct(mk) }}%;">
+                                                <t t-foreach="state.data.extra.series" t-as="ser" t-key="ser.key">
+                                                    <div t-if="extraStackSegPct(mk, ser) > 0"
+                                                        t-attf-class="o_ghg_cat_kpi-stack-seg o_ghg_cat_kpi-stack-seg--{{ ser.key }}"
+                                                        t-attf-style="height: {{ extraStackSegPct(mk, ser) }}%;"
+                                                        t-att-title="extraSegTitle(mk, ser)"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                        <div class="o_ghg_cat_kpi-month-lbl text-truncate" t-att-title="mk" t-esc="mk"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 small mt-2">
+                            <t t-foreach="state.data.extra.series" t-as="ser" t-key="'leg-' + ser.key">
+                                <span t-attf-class="o_ghg_cat_kpi-legend-item o_ghg_cat_kpi-stack-seg--{{ ser.key }}">
+                                    <span class="o_ghg_cat_kpi-legend-dot"/>
+                                    <span t-esc="ser.label"/>
+                                </span>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ghg_base.GhgCategoryEntryKpiBanner">
+        <GhgCategoryEntryKpiContent
+            t-if="categoryId"
+            t-key="categoryId"
+            categoryId="categoryId"
+        />
+    </t>
+
+    <t t-name="ghg_base.GhgCategoryDashboardHub">
+        <div class="o_ghg_cat_dashboard_hub h-100 flex-grow-1 w-100 p-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h1 class="h4 mb-0">GHG — Category entry KPIs</h1>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small text-muted mb-0">Category</label>
+                    <select class="form-select form-select-sm" style="min-width:16rem"
+                        t-att-value="state.categoryId"
+                        t-on-change="onCategoryChange">
+                        <t t-foreach="state.categories" t-as="c" t-key="c.id">
+                            <option t-att-value="c.id" t-esc="c.display_name"/>
+                        </t>
+                    </select>
+                </div>
+            </div>
+            <GhgCategoryEntryKpiContent
+                t-if="state.categoryId"
+                t-key="state.categoryId"
+                categoryId="state.categoryId"
+            />
+        </div>
+    </t>
+</templates>

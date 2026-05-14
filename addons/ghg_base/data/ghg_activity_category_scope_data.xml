@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate=0 so upgrades backfill scope on seeded categories. -->
+    <data noupdate="0">
+        <record id="emission_category_1_1" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_1_2" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_1_3" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_1_4" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_1_5" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_1_bio" model="ghg.activity.category">
+            <field name="scope">1</field>
+        </record>
+        <record id="emission_category_2_1" model="ghg.activity.category">
+            <field name="scope">2</field>
+        </record>
+        <record id="emission_category_2_2" model="ghg.activity.category">
+            <field name="scope">2</field>
+        </record>
+        <record id="emission_category_3_1" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_3_2" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_3_3" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_3_4" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_3_5" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_4_1" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_4_2" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_4_3" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_4_4" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_4_5" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_5_1" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_5_2" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_5_3" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_5_4" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+        <record id="emission_category_6_other" model="ghg.activity.category">
+            <field name="scope">3</field>
+        </record>
+    </data>
+</odoo>

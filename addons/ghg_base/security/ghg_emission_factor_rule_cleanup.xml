@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Emission factor has no company_id; drop any record rules still targeting company_id. -->
+    <data noupdate="0">
+        <delete
+            model="ir.rule"
+            search="[('model_id.model', '=', 'ghg.emission.factor')]"
+        />
+    </data>
+</odoo>

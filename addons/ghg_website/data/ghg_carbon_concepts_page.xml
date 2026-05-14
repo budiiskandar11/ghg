@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="carbon_inventory_concepts_layout" name="Konsep Dasar Inventarisasi Karbon">
+    <t t-call="website.layout">
+      <div id="wrap" class="oe_structure ghg-carbon-concepts">
+        <section class="ghg-cc-hero s_title pt-5 pb-5" data-name="Judul">
+          <div class="container">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">Konsep Dasar Inventarisasi Karbon</h1>
+                <p class="lead ghg-cc-hero-muted mb-0">
+                  Materi presentasi dalam bentuk halaman web: gambar diekstrak dari slide asli,
+                  disertai teks agar bisa dicari dan dibaca ringkas.
+                </p>
+              </div>
+              <div class="col-lg-4">
+                <div class="ghg-cc-hero-panel p-4 rounded-3">
+                  <p class="small text-white mb-2"><strong>Tip:</strong> pada layar lebar, gambar dan teks ditampilkan berdampingan.</p>
+                  <p class="small ghg-cc-hero-muted mb-0">URL publik tetap <code class="text-white">/ghg/konsep-inventarisasi-karbon</code></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 1">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 1</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image1.png" alt="Sampul materi"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image2.png" alt="Sampul materi"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image3.png" alt="Sampul materi"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Sampul materi</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">February 05 2024 INVENTARISASI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 2">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 2</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image39.png" alt="Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image5.png" alt="Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image49.svg" alt="Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Perhitungan emisi gas rumah kaca umumnya dilakukan dengan mengalikan data aktifitas dengan faktor emisi . Emisi Gas Rumah Kaca (ton): Gas Rumah Kaca yang dilepaskan Data aktifitas ( Tj ): Data yang diperlukan termasuk volume atau jumlah bahan bakar yang digunakan, produksi atau konsumsi energi , penggunaan lahan , dan faktor emisi yang spesifik untuk setiap sektor . Data ini bisa diperoleh dari sumber internal seperti catatan produksi atau konsumsi , atau dari sumber eksternal seperti laporan pemerintah , lembaga riset , atau survei . Faktor emisi (ton/TJ): Faktor emisi adalah angka yang menggambarkan jumlah emisi yang dihasilkan per satuan aktivitas atau per satuan bahan bakar . Faktor emisi dapat diperoleh dari berbagai sumber , termasuk panduan emisi yang dikeluarkan oleh badan pemerintah atau lembaga internasional seperti IPCC (Intergovernmental Panel on Climate Change). PERHITUNGAN EMISI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 3">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 3</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <div class="ghg-cc-figure ghg-cc-figure--empty d-flex align-items-center justify-content-center rounded border bg-white text-muted small">Tidak ada gambar vektor pada slide ini (teks / bentuk saja).</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">1 2 TABEL ENERGI TIDAK TERBARUKAN JENIS ENERGI UNIT 2023</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">1 2 TABEL ENERGI TIDAK TERBARUKAN JENIS ENERGI UNIT 2023 2022 2021 Bensin Liter Giga Joule ………………………………… ………………………………… ………………………………… Solar Ton Giga Joule ………………………………… ………………………………… ………………………………… Batubara Ton Giga Joule ………………………………… ………………………………… ………………………………… Total Konsumsi Energi (Giga Joule) ………………………………… ………………………………… …………………………………</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 4">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 4</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <div class="ghg-cc-figure ghg-cc-figure--empty d-flex align-items-center justify-content-center rounded border bg-white text-muted small">Tidak ada gambar vektor pada slide ini (teks / bentuk saja).</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">1 2 TABEL ENERGI TERBARUKAN JENIS ENERGI UNIT 2023 2022</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">1 2 TABEL ENERGI TERBARUKAN JENIS ENERGI UNIT 2023 2022 2021 Tenaga Surya MWh Giga Joule ………………………………… ………………………………… ………………………………… Biomassa Ton Giga Joule ………………………………… ………………………………… ………………………………… Energi terbarukan lainnya * Satuan unit yang sesuai Giga Joule ………………………………… ………………………………… ………………………………… Total Konsumsi Energi (Giga Joule) ………………………………… ………………………………… …………………………………</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 5">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 5</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <div class="ghg-cc-figure ghg-cc-figure--empty d-flex align-items-center justify-content-center rounded border bg-white text-muted small">Tidak ada gambar vektor pada slide ini (teks / bentuk saja).</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">1 2 TABEL ENERGI TIDAK LANGSUNG SUMBER ENERGI UNIT 2023</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">1 2 TABEL ENERGI TIDAK LANGSUNG SUMBER ENERGI UNIT 2023 2022 2021 P L N KWh Giga Joule ………………………………… ………………………………… ………………………………… Sumber tidak langsung lainnya * Satuan unit yang sesuai Giga Joule ………………………………… ………………………………… ………………………………… Total Konsumsi Energi (Giga Joule) ………………………………… ………………………………… …………………………………</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 6">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 6</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image6.png" alt="FAKTOR EMISI Angka Faktor Emisi diperoleh dari data n asional"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">FAKTOR EMISI Angka Faktor Emisi diperoleh dari data n asional</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking FAKTOR EMISI Angka Faktor Emisi diperoleh dari data n asional tapi berbasis teknologi tertentu Angka Faktor Emisi ditentukan oleh Negara Angka Faktor Emisi diperoleh dari sumber referensi Internasional (ex. Buku IPCC, 2006)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 7">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 7</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <div class="ghg-cc-figure ghg-cc-figure--empty d-flex align-items-center justify-content-center rounded border bg-white text-muted small">Tidak ada gambar vektor pada slide ini (teks / bentuk saja).</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">FAKTOR EMISI BAHAN BAKAR Jenis Bahan Bakar Tier 1 (Kg</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking FAKTOR EMISI BAHAN BAKAR Jenis Bahan Bakar Tier 1 (Kg CO2/TJ Lokal (Kg CO2/TJ) Bensin RON 92 69.300 72.600 Bensin RON 88 69.300 72.967 Avtur 71.500 73.333 Minyak Tanah 71.900 73.700 ADO 74.100 74.433 IDO 74.100 74.967 RFO 77.400 75.167 Batubara 96.100 99.718 Gas Alam 56.100 57.600</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 8">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 8</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image7.png" alt="Slide 8 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 8 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 9">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 9</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image8.png" alt="Slide 9 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 9 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 10">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 10</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image9.png" alt="Slide 10 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 10 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 11">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 11</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image10.png" alt="Slide 11 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 11 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking MATRIX SISTEM TIER</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 12">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 12</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image11.png" alt="Slide 12 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 12 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 13">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 13</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image12.png" alt="Slide 13 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 13 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 14">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 14</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image13.png" alt="Slide 14 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 14 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 15">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 15</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image14.png" alt="Slide 15 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 15 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 16">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 16</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image15.png" alt="Slide 16 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 16 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 17">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 17</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image16.png" alt="Slide 17 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 17 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 18">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 18</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image17.png" alt="Slide 18 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 18 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 19">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 19</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image18.png" alt="Slide 19 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 19 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 20">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 20</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image19.png" alt="Slide 20 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 20 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 21">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 21</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image20.png" alt="Slide 21 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 21 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 22">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 22</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image21.png" alt="Slide 22 (grafik / matriks)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Slide 22 (grafik / matriks)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 23">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 23</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="CONTOH SOAL 1 Diketahui pembangkit listrik berbahan bakar batubara kualitas"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image22.png" alt="CONTOH SOAL 1 Diketahui pembangkit listrik berbahan bakar batubara kualitas"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">CONTOH SOAL 1 Diketahui pembangkit listrik berbahan bakar batubara kualitas</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">CONTOH SOAL 1 Diketahui pembangkit listrik berbahan bakar batubara kualitas sedang , dengan konsumsi batubara per Tahun sebesar 1.000.000 ton. Hitunglah emis gas CO2 dari pembangkit tersebut ? Diketahui nilai Nett Calorific Value (NCV) batubara sedang = 18,9 Tj /Gg Jawab :</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 24">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 24</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="EMISI GAS RUMAH KACA NON CO2 Perhitungan emisi gas rumah"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image60.png" alt="EMISI GAS RUMAH KACA NON CO2 Perhitungan emisi gas rumah"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">EMISI GAS RUMAH KACA NON CO2 Perhitungan emisi gas rumah</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">EMISI GAS RUMAH KACA NON CO2 Perhitungan emisi gas rumah kaca non CO2 dilakukan dengan mengalikan data aktifitas dengan faktor emis dan GWP factors GWP factors Emisi Gas Rumah Kaca (ton): Gas Rumah Kaca yang dilepaskan Data aktifitas ( Tj ): Data yang diperlukan termasuk volume atau jumlah bahan bakar yang digunakan, produksi atau konsumsi energi , penggunaan lahan , dan faktor emisi yang spesifik untuk setiap sektor . Data ini bisa diperoleh dari sumber internal seperti catatan produksi atau konsumsi , atau dari sumber eksternal seperti laporan pemerintah , lembaga riset , atau survei . Faktor emisi (ton/TJ): Faktor emisi adalah angka yang menggambarkan jumlah emisi yang dihasilkan per satuan aktivitas atau per satuan bahan bakar . Faktor emisi dapat diperoleh dari berbagai sumber , termasuk panduan emisi yang dikeluarkan oleh badan pemerintah atau lembaga internasional seperti IPCC (Intergovernmental Panel on Climate Change).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 25">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 25</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image23.png" alt="FAKTOR EMISI BAHAN BAKAR (Kg/TJ)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">FAKTOR EMISI BAHAN BAKAR (Kg/TJ)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Creative Thinking FAKTOR EMISI BAHAN BAKAR (Kg/TJ)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 26">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 26</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <div class="ghg-cc-figure ghg-cc-figure--empty d-flex align-items-center justify-content-center rounded border bg-white text-muted small">Tidak ada gambar vektor pada slide ini (teks / bentuk saja).</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Global warming potential (GWP) adalah ukuran seberapa besar kontribusi suatu</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Global warming potential (GWP) adalah ukuran seberapa besar kontribusi suatu massa Gas Rumah Kaca terhadap pemanasan global. Pelaporan Gas Rumah Kaca selalu melaporkan non-CO 2 gases to CO 2 equivalent (CO 2 e) GHGs GWPs Origin IPCC SAR ( 1996 ) IPCC TAR (2001) IPCC AR4 (200 7 ) CO 2 1 1 1 CH 4 21 23 25 N 2 O 310 296 298 HFCs 140~11,700 120 ~ 12,000 140 ~ 14,800 PFCs 7,000~9,200 5,700 ~ 11,900 7,390 ~ 17,200 SF 6 23,900 22,200 22,800 GLOBAL WARMING POTENTIAL (GWP) FACTORS</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 27">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 27</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image24.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image29.svg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image25.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image31.svg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image26.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image33.svg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image27.jpeg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image28.jpeg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image29.jpeg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image30.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image38.svg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image31.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image40.svg" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image32.png" alt="Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Atas desakan perubahan iklim yang semakin dekat dan untuk menghambat kenaikan suhu bumi , kebutuhan mengukur emisi gas rumah kaca perusahaan , dan mengusahakan pengurangan emisi , semakin penting untuk dilakukan . Mengambil tindakan untuk menginventarisasi dan mengurangi jejak karbon perusahaan Anda tidak hanya menguntungkan iklim dunia , tetapi juga dapat berdampak positif pada bisnis dan meningkatkan reputasi perusahaan . Perusahaan harus secara serius mempertimbangkan untuk mengevaluasi jejak karbonnya dan mengidentifikasi strategi untuk mengurangi emisi GRK dari sumber langsung dan tidak langsung . 2357 934 1528 PENTINGNYA EVALUASI EMISI GRK Untitled by © Marcio James / WWF–Brazil licensed under CC BY Untitled by © Marcio James / WWF–Brazil licensed under CC BY Melting ice, Antarctica by © Wim van Passel / WWF licensed under CC BY</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 28">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 28</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image33.png" alt="Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image34.png" alt="Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image43.svg" alt="Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image32.png" alt="Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Inventarisasi gas rumah kaca (GHG inventory) adalah pendekatan sistematis untuk mengumpulkan , menghitung , dan melaporkan emisi gas rumah kaca dari berbagai sumber dalam suatu wilayah atau entitas tertentu . Sumber : Corporate Value Chain Accounting Reporting Standard (GHGProtocol.org) Scope 1: Emisi GRK Langsung Emisi dari sumber yang dimiliki dan dikontrol perusahaan Scope 2: Emisi GRK Tidak Langsung Emisi dari pembelian listrik , uap , pemanas , dan/atau pendingin yang dikonsumsi oleh peralatan / operasi yang dimiliki atau dikontrol perusahaan Scope 3: Emisi GRK Tidak Langsung Emisi dari aktifitas hulu dan hilir yang tidak dimiliki atau dikontrol perusahaan INVENTARISASI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 29">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 29</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image35.png" alt="Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image36.png" alt="Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image46.svg" alt="Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image32.png" alt="Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Greenhouse Gas Protocol , standar yang diakui internasional , menyediakan panduan umum , corporate-specific , dan best practice untuk perhitungan dan pelaporan GRK Dua standar utama yang umumnya digunakan oleh industri ( oil &amp; gas) American Petroleum Institute (API) , menyediakan panduan teknis detail, yaitu Compendium of GHG Emissions Methodologies , spesifik untuk industri oil &amp; gas Menetapkan Batas Organisasi Menetapkan Batas Operasional Mengidentifikasi dan Menghitung Emisi GRK Manajemen Kualitas Inventarisasi GRK Verifikasi Emisi GRK Pelaporan Emisi GRK LANGKAH INVENTARISASI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 30">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 30</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Air Emission Calculation List All Emission Sources Based on Updated"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image37.png" alt="Air Emission Calculation List All Emission Sources Based on Updated"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image32.png" alt="Air Emission Calculation List All Emission Sources Based on Updated"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Air Emission Calculation List All Emission Sources Based on Updated</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Air Emission Calculation List All Emission Sources Based on Updated Engineering Document &amp; Actual Equipment Installed Choose Emission Source Classification Collecting Data Input for Calculation (Operator Logbook, Gas Composition) Air Emission Calculation Based on Approved Methodology Air Emission Result &amp; Analysis Regulations/Reporting Regular Review Methodology Update Emission Source Update Operation Validation Emission Source Analysis CONTOH LANGKAH INVENTARISASI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 31">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 31</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image38.png" alt="1 2 Sektor Energi Sektor Industrial Processes and Product Used"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">1 2 Sektor Energi Sektor Industrial Processes and Product Used</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">1 2 Sektor Energi Sektor Industrial Processes and Product Used (IPPU) 1 2 3 SEKTOR KEGIATAN EMISI GAS RUMAH KACA Sektor Agriculture, Forestry and Land Used (AFOLU) 4 Sektor Limbah</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 32">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 32</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image40.png" alt="Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image41.png" alt="Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image42.png" alt="Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.svg" alt="Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan?</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Pertanyaan untuk ditanyakan secara internal Bagaimana definisi data-data yang digunakan? Apakah telah diterapkan secara konsisten ? Apakah data yang digunakan telah cocok dengan batas/ ruang lingkup yang diterapkan ? Bagaimana data-data tersebut berhubungan ? Apa saja manipulasi data yang dilakukan ( contoh kalkulasi , konversi , dll )? Kontrol apa yang diterapkan untuk memastikan akurasi data dan perhitungan ? Apakah data kuat , dapat direproduksi , dan dapat diandalkan ? Tips Selalu ada tantangan terkait data inventarisasi , penting untuk menyisakan waktu untuk memvalidasi dan memperbaiki data untuk memastikan output yang baik PERHITUNGAN EMISI GAS RUMAH KACA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 33">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 33</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Setelah inventarisasi Emisi GRK dilakukan , sangat krusial untuk dilakukan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image43.png" alt="Setelah inventarisasi Emisi GRK dilakukan , sangat krusial untuk dilakukan"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image55.svg" alt="Setelah inventarisasi Emisi GRK dilakukan , sangat krusial untuk dilakukan"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Setelah inventarisasi Emisi GRK dilakukan , sangat krusial untuk dilakukan</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">Setelah inventarisasi Emisi GRK dilakukan , sangat krusial untuk dilakukan verifikasi oleh pihak ketiga independen , untuk tujuan sebagai berikut : Memberikan jaminan bahwa jejak karbon dan pengurangan GRK perusahaan nyata , terukur , dan kredibel ; Mengurangi risiko bahwa data inventarisasi GRK sudah kredibel ketika dilakukan pengawasan /audit; Menjadi tiket untuk masuk ke dalam Pasar Karbon melalui Program GRK (mis: GHG Protocol, VERRA, JCM) apabila Perusahaan memiliki Proyek Penurunan Emisi ( setiap ton penurunan emisi akan dapat ditransfer menjadi Carbon Credit yang dapat diperjualbelikan di Pasar Karbon); Menjadi pemenuhan persyaratan dalam penerapan Nilai Ekonomi Karbon di Indonesia , sesuai Perpres No 98 Tahun 2021; Menjadi langkah awal untuk mencapai Carbon Neutral dan Net Zero Emission sebagai perusahaan ; Menciptakan citra brand yang positif kepada pelanggan dan stakeholder bahwa perusahaan telah mengkomunikasikan dan mengelola isu-isu lingkungan, mengingat kesadaran pelanggan terhadap lingkungan khususnya pemanasan global semakin meningkat ; Dapat merangsang identifikasi peluang inovasi dan gagasan pengurangan emisi gas rumah kaca . PENTINGNYA MEMVERIFIKASI EMISI GRK ANDA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 34">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 34</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image44.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 35">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 35</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image45.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 36">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 36</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image46.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 37">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 37</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image47.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 38">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 38</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image48.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 39">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 39</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image49.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 40">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 40</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image50.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 41">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 41</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image51.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 42">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 42</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image4.png" alt="Studi kasus (ilustrasi)"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image52.png" alt="Studi kasus (ilustrasi)"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">Studi kasus (ilustrasi)</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">STUDI KASUS PROYEK PENURUNAN EMISI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 43">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 43</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="CO2 ABSORPTION CAPACITY TIPE VEGETASI DAYA SERAP GAS CO2 (ton/"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">CO2 ABSORPTION CAPACITY TIPE VEGETASI DAYA SERAP GAS CO2 (ton/</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">CO2 ABSORPTION CAPACITY TIPE VEGETASI DAYA SERAP GAS CO2 (ton/ hektar / Tahun ) POHON 569 SEMAK BELUKAR 55 PADANG RUMPUT 12</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 44">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 44</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="KUANTIFIKASI CO2 ABSORPTION CAPACITY"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image54.png" alt="KUANTIFIKASI CO2 ABSORPTION CAPACITY"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image55.png" alt="KUANTIFIKASI CO2 ABSORPTION CAPACITY"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image56.png" alt="KUANTIFIKASI CO2 ABSORPTION CAPACITY"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">KUANTIFIKASI CO2 ABSORPTION CAPACITY</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">KUANTIFIKASI CO2 ABSORPTION CAPACITY</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 45">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 45</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="LAJU SERAPAN CO2"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image57.png" alt="LAJU SERAPAN CO2"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">LAJU SERAPAN CO2</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">LAJU SERAPAN CO2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 46">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 46</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="VISUALISASI KERAPATAN TAJUK"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image58.png" alt="VISUALISASI KERAPATAN TAJUK"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image59.png" alt="VISUALISASI KERAPATAN TAJUK"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image61.png" alt="VISUALISASI KERAPATAN TAJUK"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">VISUALISASI KERAPATAN TAJUK</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">VISUALISASI KERAPATAN TAJUK</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 47">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 47</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="CO2 ABSORPTION CAPACITY DATA PRIMER DATA SEKUNDER Luas area Kerapatan"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">CO2 ABSORPTION CAPACITY DATA PRIMER DATA SEKUNDER Luas area Kerapatan</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">CO2 ABSORPTION CAPACITY DATA PRIMER DATA SEKUNDER Luas area Kerapatan pohon Intensitas cahaya Jenis &amp; jumlah pohon pelindung RTH Luas tajuk dan kerapatan perdu pada pohon Peta Administratif dan Land used Luas Wilayah Jumlah dan status kecamatan Arah &amp; kecepatan angin Kabupaten Jumlah dan persebaran RTH publik , dan RTH privat di Kabupaten Data kemampuan serapan CO2 tanaman Jumlah dan jenis industri Jumlah dan penggunaan BBM kendaraan bermotor Standard Satuan Harga (SSH) tanaman pelindung dan perdu</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 48">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 48</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image53.png" alt="DELIVERABLE HASIL PENGOLAHAN DATA DARI DATA PRIMER &amp; SEKUNDER Sumber"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">DELIVERABLE HASIL PENGOLAHAN DATA DARI DATA PRIMER &amp; SEKUNDER Sumber</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">DELIVERABLE HASIL PENGOLAHAN DATA DARI DATA PRIMER &amp; SEKUNDER Sumber dan beban emisi CO2 Inventarisasi luas tutupan lahan eksisting Kapasitas absorbsi emisi CO2 pada luas lahan eksisting Rata-rata laju absorbsi emisi CO2 per Tahun Hasil analisis kemampuan pohon dalam menyerap emisi CO2 Peta kemampuan serapan emisi CO2 Rekomendasi skenario penambahan luasan dan kemampuan serap emisi CO2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ghg-cc-slide s_text_block pt-3 pb-3" data-name="Slide 49">
+          <div class="container">
+            <div class="card border-0 shadow-sm overflow-hidden ghg-cc-card">
+              <div class="card-header ghg-cc-card__head d-flex align-items-center justify-content-between py-2 px-3">
+                <span class="fw-semibold text-white small text-uppercase tracking-wide">Slide 49</span>
+                <span class="badge bg-white text-primary small">Materi PPT</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="row g-0 align-items-stretch">
+                  <div class="col-lg-7 p-3 p-lg-4 ghg-cc-media-col">
+                    <div class="ghg-cc-media d-flex flex-column gap-3">
+                      <figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image62.png" alt="THANK YOU"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image63.png" alt="THANK YOU"/></figure><figure class="ghg-cc-figure mb-3 mb-lg-0"><img class="img-fluid rounded border bg-white" loading="lazy" src="/ghg_website/static/src/img/carbon_concepts/media/image64.png" alt="THANK YOU"/></figure>
+                    </div>
+                  </div>
+                  <div class="col-lg-5 p-3 p-lg-4 ghg-cc-text-col">
+                    <h2 class="h4 mb-2">THANK YOU</h2>
+                    <p class="text-muted small mb-0 ghg-cc-text">THANK YOU</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </t>
+  </template>
+
+  <record id="page_carbon_inventory_concepts" model="website.page">
+    <field name="name">Konsep Dasar Inventarisasi Karbon</field>
+    <field name="url">/ghg/konsep-inventarisasi-karbon</field>
+    <field name="website_indexed" eval="True"/>
+    <field name="is_published" eval="True"/>
+    <field name="view_id" ref="ghg_website.carbon_inventory_concepts_layout"/>
+  </record>
+</odoo>

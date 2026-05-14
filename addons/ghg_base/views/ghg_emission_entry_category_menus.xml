@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+    <menuitem
+        id="menu_ghg_inventory_by_category"
+        name="Emission entries by category"
+        parent="menu_ghg_inventory"
+        action="action_ghg_emission_entry_hub"
+        sequence="20"
+        groups="base.group_user"
+    />
+    </data>
+</odoo>
