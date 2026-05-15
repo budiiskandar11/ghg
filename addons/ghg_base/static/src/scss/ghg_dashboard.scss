@@ -28,18 +28,28 @@
 
         .ghg-dash-filters {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
             gap: 0.5rem 0.75rem;
+            /* Do not shrink below content — otherwise Apply is clipped (parent has overflow-x: hidden). */
+            flex: 0 0 auto;
 
             label {
                 font-size: 0.8rem;
                 color: #5c6f66;
                 margin: 0;
+                flex-shrink: 0;
+                white-space: nowrap;
             }
 
             input[type="date"] {
                 max-width: 11rem;
+                flex: 0 0 auto;
+                min-width: 8.75rem;
+            }
+
+            .btn {
+                flex-shrink: 0;
             }
         }
     }

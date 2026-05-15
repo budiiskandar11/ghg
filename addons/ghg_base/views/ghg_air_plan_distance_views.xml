@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_ghg_air_plan_distance_search" model="ir.ui.view">
+        <field name="name">ghg.air.plan.distance.search</field>
+        <field name="model">ghg.air.plan.distance</field>
+        <field name="arch" type="xml">
+            <search string="Air travel distances">
+                <field name="route"/>
+                <field name="emission_factor_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ghg_air_plan_distance_list" model="ir.ui.view">
+        <field name="name">ghg.air.plan.distance.list</field>
+        <field name="model">ghg.air.plan.distance</field>
+        <field name="arch" type="xml">
+            <list string="Air travel distances" multi_edit="1">
+                <field name="route"/>
+                <field name="distance"/>
+                <field name="air_plane_emission"/>
+                <field name="emission_factor_id" optional="show"/>
+                <field name="consumption" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ghg_air_plan_distance_form" model="ir.ui.view">
+        <field name="name">ghg.air.plan.distance.form</field>
+        <field name="model">ghg.air.plan.distance</field>
+        <field name="arch" type="xml">
+            <form string="Air travel distance">
+                <sheet>
+                    <group>
+                        <field name="route"/>
+                        <field name="distance"/>
+                        <field name="air_plane_emission"/>
+                    </group>
+                    <group>
+                        <field name="emission_factor_id"/>
+                        <field name="consumption"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ghg_air_plan_distance" model="ir.actions.act_window">
+        <field name="name">Air travel distances</field>
+        <field name="res_model">ghg.air.plan.distance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ghg_air_plan_distance_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an origin–destination air route</p>
+            <p>Master data for distance (km) and optional per-passenger kg CO2e intensity.</p>
+        </field>
+    </record>
+</odoo>

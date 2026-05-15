@@ -120,6 +120,14 @@
         groups="base.group_user"
     />
     <menuitem
+        id="menu_ghg_air_plan_distance"
+        name="Air travel distance"
+        parent="menu_ghg_configuration_system"
+        action="action_ghg_air_plan_distance"
+        sequence="55"
+        groups="base.group_user"
+    />
+    <menuitem
         id="menu_ghg_emission_factor"
         name="Emission factors"
         parent="menu_ghg_configuration_system"
@@ -183,6 +191,15 @@
         action="operating_unit.action_operating_unit_tree"
         sequence="50"
         groups="operating_unit.group_multi_operating_unit"
+    />
+    <!-- Odoo 19: action defined in hr/views/hr_employee_views.xml as open_view_employee_list_my -->
+    <menuitem
+        id="menu_ghg_hr_employee"
+        name="Employees"
+        parent="menu_ghg_configuration_company"
+        action="hr.open_view_employee_list_my"
+        sequence="55"
+        groups="hr.group_hr_user"
     />
     </data>
 </odoo>

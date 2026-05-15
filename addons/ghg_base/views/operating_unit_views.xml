@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_operating_unit_form_ghg_chart_color" model="ir.ui.view">
+        <field name="name">operating.unit.form.ghg.chart.color</field>
+        <field name="model">operating.unit</field>
+        <field name="inherit_id" ref="operating_unit.view_operating_unit_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="ghg_chart_color" placeholder="#22c55e"/>
+            </field>
+        </field>
+    </record>
+</odoo>

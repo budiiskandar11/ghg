@@ -16,6 +16,7 @@
                 <field name="vehicle_id"/>
                 <field name="business_travel_selection"/>
                 <field name="train_route_id"/>
+                <field name="air_travel_route_id"/>
                 <field name="emission_source_id"/>
                 <separator/>
                 <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
@@ -51,6 +52,7 @@
                 <field name="emission_factor_id" optional="hide"/>
                 <field name="business_travel_selection" optional="hide"/>
                 <field name="train_route_id" optional="hide"/>
+                <field name="air_travel_route_id" optional="hide"/>
                 <field name="emission_source_id" optional="hide"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="price_total" optional="show" sum="Price total" column_invisible="1"/>
@@ -109,6 +111,7 @@
                         <group>
                             <field name="business_travel_selection" invisible="not is_category_3_5"/>
                             <field name="train_route_id" invisible="business_travel_selection != 'train'"/>
+                            <field name="air_travel_route_id" invisible="business_travel_selection != 'air_plane'"/>
                             <field name="route_distance" invisible="not is_category_3_5"/>
                             <field name="emission_factor_id" domain="['&amp;', ('active', '=', True), '|', ('category_id', '=', False), ('category_id', '=', category_id)]"/>
                             <field name="price_total" widget="monetary"/>

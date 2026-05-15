@@ -1,6 +1,46 @@
 /* Category emission entry KPI strip (list embed + hub) */
 
+.o_ghg_cat_kpi-chart-card {
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    .o_ghg_cat_kpi-card-header {
+        border: none;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+    }
+
+    &.o_ghg_cat_kpi-chart-card--month .o_ghg_cat_kpi-card-header {
+        background: linear-gradient(115deg, #2d5a87 0%, #4a8bc8 55%, #5b9bd5 100%);
+    }
+
+    &.o_ghg_cat_kpi-chart-card--ou .o_ghg_cat_kpi-card-header {
+        background: linear-gradient(115deg, #1e5f3a 0%, #2f7d5e 50%, #3d9d72 100%);
+    }
+
+    &.o_ghg_cat_kpi-chart-card--stack .o_ghg_cat_kpi-card-header {
+        background: linear-gradient(115deg, #0f5c55 0%, #0d9488 45%, #14b8a6 100%);
+    }
+
+    &.o_ghg_cat_kpi-chart-card--extra .o_ghg_cat_kpi-card-header {
+        background: linear-gradient(115deg, #1a3d2e 0%, #245a42 40%, #2f7d5e 100%);
+        text-transform: none;
+        letter-spacing: 0.02em;
+        font-size: 0.8rem;
+    }
+}
+
 .o_ghg_cat_entry_kpi {
+    margin-left: 15px;
+    margin-right: 15px;
+
     .o_ghg_cat_kpi-scroll {
         overflow-x: auto;
         padding-bottom: 0.25rem;
@@ -116,11 +156,11 @@
     }
 
     .o_ghg_cat_kpi-legend-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
         display: inline-block;
-        background: #3a7ab8;
+        background: #4ade80;
     }
 
     .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-stack-seg--car .o_ghg_cat_kpi-legend-dot {
@@ -139,45 +179,110 @@
         background: #8a9697;
     }
 
-    .o_ghg_cat_kpi-matrix-scroll {
-        overflow-x: auto;
-        max-width: 100%;
-        border-radius: 8px;
-        border: 1px solid rgba(30, 58, 95, 0.1);
+    /* OU stacked chart + legend: bright palette, green as primary */
+    .o_ghg_cat_kpi-ou-seg {
+        width: 100%;
+        min-height: 1px;
+        flex: 0 0 auto;
     }
 
-    .o_ghg_cat_kpi-matrix {
-        margin-bottom: 0;
-        min-width: max(100%, 480px);
+    .o_ghg_cat_kpi-ou-seg--0 {
+        background: linear-gradient(180deg, #86efac, #22c55e);
+    }
+    .o_ghg_cat_kpi-ou-seg--1 {
+        background: linear-gradient(180deg, #bbf7d0, #4ade80);
+    }
+    .o_ghg_cat_kpi-ou-seg--2 {
+        background: linear-gradient(180deg, #6ee7b7, #14b8a6);
+    }
+    .o_ghg_cat_kpi-ou-seg--3 {
+        background: linear-gradient(180deg, #d9f99d, #84cc16);
+    }
+    .o_ghg_cat_kpi-ou-seg--4 {
+        background: linear-gradient(180deg, #a7f3d0, #10b981);
+    }
+    .o_ghg_cat_kpi-ou-seg--5 {
+        background: linear-gradient(180deg, #ecfccb, #65a30d);
+    }
+    .o_ghg_cat_kpi-ou-seg--6 {
+        background: linear-gradient(180deg, #99f6e4, #0d9488);
+    }
+    .o_ghg_cat_kpi-ou-seg--7 {
+        background: linear-gradient(180deg, #bef264, #16a34a);
+    }
+    .o_ghg_cat_kpi-ou-seg--8 {
+        background: linear-gradient(180deg, #a5f3fc, #06b6d4);
+    }
+    .o_ghg_cat_kpi-ou-seg--9 {
+        background: linear-gradient(180deg, #dcfce7, #15803d);
+    }
+    .o_ghg_cat_kpi-ou-seg--10 {
+        background: linear-gradient(180deg, #5eead4, #0f766e);
+    }
+    .o_ghg_cat_kpi-ou-seg--11 {
+        background: linear-gradient(180deg, #d1fae5, #059669);
+    }
 
-        th,
-        td {
-            vertical-align: middle;
-        }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--0 .o_ghg_cat_kpi-legend-dot {
+        background: #4ade80;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--1 .o_ghg_cat_kpi-legend-dot {
+        background: #86efac;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--2 .o_ghg_cat_kpi-legend-dot {
+        background: #2dd4bf;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--3 .o_ghg_cat_kpi-legend-dot {
+        background: #a3e635;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--4 .o_ghg_cat_kpi-legend-dot {
+        background: #34d399;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--5 .o_ghg_cat_kpi-legend-dot {
+        background: #84cc16;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--6 .o_ghg_cat_kpi-legend-dot {
+        background: #14b8a6;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--7 .o_ghg_cat_kpi-legend-dot {
+        background: #bef264;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--8 .o_ghg_cat_kpi-legend-dot {
+        background: #22d3ee;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--9 .o_ghg_cat_kpi-legend-dot {
+        background: #22c55e;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--10 .o_ghg_cat_kpi-legend-dot {
+        background: #14b8a6;
+    }
+    .o_ghg_cat_kpi-legend-item.o_ghg_cat_kpi-ou-seg--11 .o_ghg_cat_kpi-legend-dot {
+        background: #10b981;
+    }
 
-        thead th {
-            background: #f8fafc;
-            font-weight: 600;
-            color: #5c6f66;
-        }
+    /* Vehicle-type share (category 1_2): doughnut ring */
+    .o_ghg_cat_kpi-doughnut-wrap {
+        max-width: 100%;
+    }
 
-        .o_ghg_cat_kpi-matrix-sticky {
-            position: sticky;
-            left: 0;
-            z-index: 2;
-            background: #fff;
-            box-shadow: 2px 0 6px rgba(30, 58, 95, 0.06);
-            max-width: 12rem;
-        }
+    .o_ghg_cat_kpi-doughnut {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        box-shadow: 0 1px 3px rgba(30, 58, 95, 0.12);
+    }
 
-        thead .o_ghg_cat_kpi-matrix-sticky {
-            background: #f8fafc;
-            z-index: 3;
-        }
-
-        tfoot .o_ghg_cat_kpi-matrix-sticky {
-            background: #f1f5f9;
-        }
+    .o_ghg_cat_kpi-doughnut-hole {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 52%;
+        height: 52%;
+        border-radius: 50%;
+        background: var(--bs-body-bg, #fff);
+        box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.08);
     }
 }
 

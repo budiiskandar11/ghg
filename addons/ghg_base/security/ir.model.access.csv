@@ -24,6 +24,8 @@ access_ghg_emission_dashboard_system,ghg.emission.dashboard system,ghg_base.mode
 access_ghg_factor_price_user,ghg.factor.price user,ghg_base.model_ghg_factor_price,base.group_user,1,1,1,0
 access_ghg_train_travel_distance_user,ghg.train.travel.distance user,ghg_base.model_ghg_train_travel_distance,base.group_user,1,1,1,0
 access_ghg_train_travel_distance_system,ghg.train.travel.distance system,ghg_base.model_ghg_train_travel_distance,base.group_system,1,1,1,1
+access_ghg_air_plan_distance_user,ghg.air.plan.distance user,ghg_base.model_ghg_air_plan_distance,base.group_user,1,1,1,0
+access_ghg_air_plan_distance_system,ghg.air.plan.distance system,ghg_base.model_ghg_air_plan_distance,base.group_system,1,1,1,1
 access_ghg_asset_vehicle_tag_user,ghg.asset.vehicle.tag user,ghg_base.model_ghg_asset_vehicle_tag,base.group_user,1,1,1,0
 access_ghg_asset_vehicle_tag_system,ghg.asset.vehicle.tag system,ghg_base.model_ghg_asset_vehicle_tag,base.group_system,1,1,1,1
 access_ghg_asset_vehicle_user,ghg.asset.vehicle user,ghg_base.model_ghg_asset_vehicle,base.group_user,1,1,1,0

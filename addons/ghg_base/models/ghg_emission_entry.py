@@ -1,4 +1,4 @@
-from collections import defaultdict
+import re
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -177,6 +177,13 @@ class GhgEmissionEntry(models.Model):
         index=True,
         help="Origin–destination rail distance (category 3.5, train only).",
     )
+    air_travel_route_id = fields.Many2one(
+        "ghg.air.plan.distance",
+        string="Air travel route",
+        ondelete="set null",
+        index=True,
+        help="Master air route (category 3.5, airplane); fills route distance and emission factor when set.",
+    )
     route_distance = fields.Float(
         string="Route distance",
         digits=(16, 3),
@@ -188,8 +195,15 @@ class GhgEmissionEntry(models.Model):
         for rec in self:
             if rec.train_route_id:
                 rec.route_distance = rec.train_route_id.distance
-    
-    
+
+    @api.onchange("air_travel_route_id")
+    def _onchange_air_travel_route_id(self):
+        for rec in self:
+            if rec.air_travel_route_id:
+                rec.route_distance = rec.air_travel_route_id.distance or 0.0
+                if rec.air_travel_route_id.emission_factor_id:
+                    rec.emission_factor_id = rec.air_travel_route_id.emission_factor_id
+        self._onchange_emission_factor_id()
     @api.depends("category_id", "category_id.code")
     def _compute_is_category_3_5(self):
         for rec in self:
@@ -203,12 +217,15 @@ class GhgEmissionEntry(models.Model):
             if code != "3_5":
                 rec.business_travel_selection = False
                 rec.train_route_id = False
+                rec.air_travel_route_id = False
 
     @api.onchange("business_travel_selection")
     def _onchange_business_travel_selection(self):
         for rec in self:
             if rec.business_travel_selection != "train":
                 rec.train_route_id = False
+            if rec.business_travel_selection != "air_plane":
+                rec.air_travel_route_id = False
 
     @api.depends("category_id", "category_id.code")
     def _compute_vehicle_required(self):
@@ -287,66 +304,21 @@ class GhgEmissionEntry(models.Model):
     def _ghg_category_dashboard_extra_series(self, category, domain):
         """Optional extra breakdown for category KPI (per category code).
 
+        Dispatches to ``_ghg_cat_dashboard_series_<sanitized_code>`` when defined
+        (see ``ghg_emission_entry_category_dashboard_series.py``).
+
         Return dict: ``{title, months, series}`` where ``series`` is a list of
         ``{key, label, total, bar_pct, by_month: {YYYY-MM: float}}``.
         """
         code = (category.code or "").strip() if category else ""
-        if code != "1_2":
+        if not code:
             return {"title": "", "months": [], "series": []}
-        Entry = self.env["ghg.emission.entry"]
-        Vehicle = self.env["ghg.asset.vehicle"]
-        type_labels = dict(
-            Vehicle._fields["vehicle_type"]._description_selection(self.env)
-        )
-        by_month_vtype = defaultdict(lambda: defaultdict(float))
-        months = set()
-        for e in Entry.search(domain):
-            if not e.activity_date:
-                continue
-            mk = e.activity_date.strftime("%Y-%m")
-            months.add(mk)
-            vt = (
-                e.vehicle_id.vehicle_type
-                if e.vehicle_id and e.vehicle_id.vehicle_type
-                else "no_vehicle"
-            )
-            by_month_vtype[mk][vt] += e.total_co2e_tonne or 0.0
-        month_keys = sorted(months)
-        vtypes = set()
-        for mk in month_keys:
-            vtypes.update(by_month_vtype[mk].keys())
-        order = ["car", "motocycle", "dump_truck", "heavy_vehicle", "no_vehicle"]
-        totals_by_vt = {
-            vt: sum(by_month_vtype[m].get(vt, 0.0) for m in month_keys) for vt in vtypes
-        }
-        mx = max((abs(totals_by_vt[vt]) for vt in vtypes), default=0.0) or 1.0
-
-        def _vt_sort_key(vt):
-            return (order.index(vt) if vt in order else 99, vt)
-
-        series = []
-        for vt in sorted(vtypes, key=_vt_sort_key):
-            if vt == "no_vehicle":
-                label = _("No vehicle / type")
-            else:
-                label = type_labels.get(vt) or vt
-            total = totals_by_vt[vt]
-            series.append(
-                {
-                    "key": vt,
-                    "label": label,
-                    "total": round(total, 6),
-                    "bar_pct": round(100.0 * abs(total) / mx, 2),
-                    "by_month": {
-                        m: round(by_month_vtype[m].get(vt, 0.0), 6) for m in month_keys
-                    },
-                }
-            )
-        return {
-            "title": _("By vehicle type (category 1.2)"),
-            "months": month_keys,
-            "series": series,
-        }
+        safe = re.sub(r"[^0-9a-zA-Z_]", "_", code)
+        method_name = f"_ghg_cat_dashboard_series_{safe}"
+        fn = getattr(self, method_name, None)
+        if callable(fn):
+            return fn(category, domain)
+        return {"title": "", "months": [], "series": []}
 
     def _quantity_from_fuel_price_master(self):
         """Activity quantity implied by ``price_total`` using ``ghg.factor.price`` unit price.
@@ -444,6 +416,17 @@ class GhgEmissionEntry(models.Model):
                     self.env["ghg.train.travel.distance"].browse(tid).distance or 0.0
                 )
                 vals_list[i] = vals
+        for i, vals in enumerate(vals_list):
+            aid = vals.get("air_travel_route_id")
+            if not aid:
+                continue
+            vals = dict(vals)
+            route = self.env["ghg.air.plan.distance"].browse(aid)
+            if "route_distance" not in vals:
+                vals["route_distance"] = route.distance or 0.0
+            if "emission_factor_id" not in vals and route.emission_factor_id:
+                vals["emission_factor_id"] = route.emission_factor_id.id
+            vals_list[i] = vals
         records = super().create(vals_list)
         for rec in records:
             rec._apply_quantity_from_fuel_price()
@@ -474,6 +457,13 @@ class GhgEmissionEntry(models.Model):
         ):
             vals = dict(vals)
             vals["train_route_id"] = False
+        if (
+            "business_travel_selection" in vals
+            and vals.get("business_travel_selection") != "air_plane"
+            and "air_travel_route_id" not in vals
+        ):
+            vals = dict(vals)
+            vals["air_travel_route_id"] = False
         if "train_route_id" in vals and "route_distance" not in vals:
             tid = vals.get("train_route_id")
             if tid:
@@ -481,6 +471,20 @@ class GhgEmissionEntry(models.Model):
                 vals["route_distance"] = (
                     self.env["ghg.train.travel.distance"].browse(tid).distance or 0.0
                 )
+        if "air_travel_route_id" in vals and "route_distance" not in vals:
+            aid = vals.get("air_travel_route_id")
+            if aid:
+                vals = dict(vals)
+                vals["route_distance"] = (
+                    self.env["ghg.air.plan.distance"].browse(aid).distance or 0.0
+                )
+        if "air_travel_route_id" in vals and "emission_factor_id" not in vals:
+            aid = vals.get("air_travel_route_id")
+            if aid:
+                vals = dict(vals)
+                fac = self.env["ghg.air.plan.distance"].browse(aid).emission_factor_id
+                if fac:
+                    vals["emission_factor_id"] = fac.id
         res = super().write(vals)
         if not self.env.context.get("ghg_skip_quantity_from_price"):
             price_qty_keys = (
@@ -515,12 +519,15 @@ class GhgEmissionEntry(models.Model):
             for rec in self:
                 code = (rec.category_id.code or "").strip() if rec.category_id else ""
                 if code != "3_5" and (
-                    rec.business_travel_selection or rec.train_route_id
+                    rec.business_travel_selection
+                    or rec.train_route_id
+                    or rec.air_travel_route_id
                 ):
                     rec.write(
                         {
                             "business_travel_selection": False,
                             "train_route_id": False,
+                            "air_travel_route_id": False,
                         }
                     )
             if (
@@ -540,6 +547,7 @@ class GhgEmissionEntry(models.Model):
             "quantity",
             "route_distance",
             "train_route_id",
+            "air_travel_route_id",
             "business_travel_selection",
         )
         sync_emission_factor = "emission_factor_id" in vals
@@ -561,6 +569,8 @@ class GhgEmissionEntry(models.Model):
             return float(rd)
         if self.train_route_id:
             return float(self.train_route_id.distance or 0.0)
+        if self.air_travel_route_id:
+            return float(self.air_travel_route_id.distance or 0.0)
         return 0.0
 
     def _quantity_in_factor_uom(self, factor):
@@ -593,9 +603,13 @@ class GhgEmissionEntry(models.Model):
         return kg_co2e / 1000.0
 
     def _co2_e_debit_from_factor_line_cat_3_5(self, factor, line):
-        """Category 3.5 (business travel): t CO2e = distance (km) × passengers × travel factor × GWP / 1000.
+        """Category 3.5 (business travel): t CO2e from factor lines *or* skipped when using air route master.
 
-        ``travel_emission_factor_kg_km`` is per gas (e.g. kg gas / passenger-km); ``gwp_100_year`` converts to CO2e.
+        Airplane + ``air_travel_route_id``: total debit is computed in
+        :meth:`_sync_items_from_factor` as ``quantity × route.air_plane_emission / 1000``
+        (kg→t) on a single item; this per-line method is not used for that path.
+
+        Otherwise: t CO2e = distance (km) × passengers × travel factor × GWP / 1000.
         """
         self.ensure_one()
         dist_km = self._business_travel_distance_km()
@@ -664,12 +678,59 @@ class GhgEmissionEntry(models.Model):
         return vals
 
     def _sync_items_from_factor(self):
-        """Replace emission items with one row per gas line on the selected factor."""
+        """Replace emission items with one row per gas line on the selected factor.
+
+        Category 3.5 + airplane + air route: one item with
+        ``quantity × air_travel_route_id.air_plane_emission / 1000`` t CO2e (master intensity, kg/passenger).
+        """
         self.ensure_one()
         Item = self.env["ghg.emission.items"]
         self.item_ids.unlink()
         factor = self.emission_factor_id
         if not factor:
+            return
+        code = (self.category_id.code or "").strip() if self.category_id else ""
+        if (
+            code == "3_5"
+            and self.business_travel_selection == "air_plane"
+            and self.air_travel_route_id
+        ):
+            total_t = (
+                (self.quantity or 0.0)
+                * (self.air_travel_route_id.air_plane_emission or 0.0)
+                / 1000.0
+            )
+            Gas = self.env["ghg.emission.gas"]
+            if factor.line_ids:
+                line0 = factor.line_ids[0]
+                gas = line0.emission_gas_id
+                Item.create(
+                    self._prepare_ghg_emission_item_vals(
+                        gas,
+                        total_t,
+                        factor_line=line0,
+                        emission_factor=factor,
+                    )
+                )
+            else:
+                gas = Gas.search([("symbol", "=", "CO2")], limit=1)
+                if not gas:
+                    return
+                route_lbl = self.air_travel_route_id.display_name or ""
+                name = " — ".join(
+                    p
+                    for p in (self.number or "", gas.display_name or "", route_lbl)
+                    if p
+                )
+                Item.create(
+                    self._prepare_ghg_emission_item_vals(
+                        gas,
+                        total_t,
+                        name=name,
+                        factor_line=None,
+                        emission_factor=factor,
+                    )
+                )
             return
         debit_fn = getattr(self, self._item_sync_debit_method_name())
         for line in factor.line_ids:

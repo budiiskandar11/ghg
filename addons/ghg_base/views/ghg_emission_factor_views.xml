@@ -29,6 +29,7 @@
                 <field name="name"/>
                 <field name="ipcc_sector_id" optional="show"/>
                 <field name="emission_type" optional="show"/>
+                <field name="is_air_plane" optional="hide"/>
                 <field name="category_id" optional="show"/>
                 <field name="unit_id"/>
                 <field name="density_kg_liter" optional="show"/>
@@ -58,23 +59,25 @@
                             <field name="category_id" domain="[('active', '=', True)]"/>
                             <field name="active" invisible="1"/>
                             <field name="is_electricity"/>
+                            <field name="is_air_plane"/>
                         </group>
                     </group>
                     <group string="Parameters">
                         <group>
                             <field name="electricity_factor_id" invisible="not is_electricity"/>
-                            <field name="density_kg_liter" invisible="is_electricity"/>
-                            <field name="ncv_factor" invisible="is_electricity"/>
-                            <field name="energy_tj_per_liter" invisible="is_electricity" readonly="1"/>
+                            <field name="air_plane_emission" invisible="not is_air_plane"/>
+                            <field name="density_kg_liter" invisible="is_electricity or is_air_plane"/>
+                            <field name="ncv_factor" invisible="is_electricity or is_air_plane"/>
+                            <field name="energy_tj_per_liter" invisible="is_electricity or is_air_plane" readonly="1"/>
                         </group>
                         <group>
                             <field name="unit_id"/>
-                            <field name="national_emission_factor_kg_tj" invisible="is_electricity"/>
+                            <field name="national_emission_factor_kg_tj" invisible="is_electricity or is_air_plane"/>
                             
                         </group>
                     </group>
                     <notebook>
-                        <page string="Gas lines" name="gas_lines" invisible="is_electricity">
+                        <page string="Gas lines" name="gas_lines" invisible="is_electricity or is_air_plane">
                             <field name="line_ids" nolabel="1">
                                 <list string="Gas lines" editable="bottom">
                                     <field name="emission_gas_id" domain="[('active', '=', True)]"/>

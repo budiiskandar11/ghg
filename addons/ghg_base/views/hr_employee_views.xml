@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_ghg_base" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.ghg.base</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='hr_location_group']" position="after">
+                <group name="ghg_transportation_group" string="Transportation Emissions">
+                <label for="transportype_1" string="Transportation 1"/>
+                <div class="oe_inline">
+                    <field name="transportype_1" class="oe_inline"/>
+                    <span class="oe_inline">E (kg CO2e) :</span>
+                    <field name="emision_co2e_1" class="oe_inline"/>
+                </div>
+                <label for="transportype_2" string="Transportation 2"/>
+                <div class="oe_inline">
+                    <field name="transportype_2" class="oe_inline"/>
+                    <span class="oe_inline">E (kg CO2e) :</span>
+                    <field name="emision_co2e_2" class="oe_inline"/>
+                </div>
+                <label for="transportype_3" string="Transportation 3"/>
+                <div class="oe_inline">
+                    <field name="transportype_3" class="oe_inline"/>
+                    <span class="oe_inline">E (kg CO2e) :</span>
+                    <field name="emision_co2e_3" class="oe_inline"/>
+                </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

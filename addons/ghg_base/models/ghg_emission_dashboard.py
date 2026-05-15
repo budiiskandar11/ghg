@@ -287,11 +287,23 @@ class GhgEmissionDashboard(models.AbstractModel):
 
         cat2_sec = sections_by_seq.get(20)
         cat3_sec = sections_by_seq.get(30)
+        cat4_sec = sections_by_seq.get(40)
+        cat5_sec = sections_by_seq.get(50)
+        cat6_sec = sections_by_seq.get(60)
         c2 = self._section_inventory_dashboard(
             Item, domain, cat2_sec, date_from, date_to
         )
         c3 = self._section_inventory_dashboard(
             Item, domain, cat3_sec, date_from, date_to
+        )
+        c4 = self._section_inventory_dashboard(
+            Item, domain, cat4_sec, date_from, date_to
+        )
+        c5 = self._section_inventory_dashboard(
+            Item, domain, cat5_sec, date_from, date_to
+        )
+        c6 = self._section_inventory_dashboard(
+            Item, domain, cat6_sec, date_from, date_to
         )
 
         total_month_net = defaultdict(float)
@@ -344,29 +356,6 @@ class GhgEmissionDashboard(models.AbstractModel):
             if prev_y:
                 yoy_pct = round(((cur_y - prev_y) / prev_y) * 100.0, 2)
 
-        # Summary bars: Categories 4–6 only (2–3 have full blocks above).
-        indirect_summary = []
-        summary_seqs = (40, 50, 60)
-        for seq in summary_seqs:
-            section = sections_by_seq.get(seq)
-            tonne = 0.0
-            if section:
-                sec_domain = domain + [
-                    ("emission_category_id.section_id", "=", section.id)
-                ]
-                recs = Item.search(sec_domain)
-                tonne = sum(
-                    (r.co2_e_debit or 0.0) - (r.co2_e_credit or 0.0) for r in recs
-                )
-            indirect_summary.append(
-                {
-                    "key": seq // 10,
-                    "label": section_seq_to_label[seq],
-                    "section_id": section.id if section else False,
-                    "tonne": round(tonne, 6),
-                }
-            )
-
         fac_tonne = defaultdict(float)
         for it in Item.search(domain):
             fid = it.facility_id.id if it.facility_id else False
@@ -394,10 +383,6 @@ class GhgEmissionDashboard(models.AbstractModel):
         max_fac = max((r["tonne"] for r in facility_rows), default=0.0) or 1.0
         for r in facility_rows:
             r["bar_pct"] = round(100.0 * r["tonne"] / max_fac, 2) if max_fac else 0.0
-
-        max_ind = max((r["tonne"] for r in indirect_summary), default=0.0) or 1.0
-        for r in indirect_summary:
-            r["bar_pct"] = round(100.0 * r["tonne"] / max_ind, 2) if max_ind else 0.0
 
         company_ids = list(
             self.env.context.get("allowed_company_ids") or [self.env.company.id]
@@ -441,7 +426,24 @@ class GhgEmissionDashboard(models.AbstractModel):
             "category3_rows": c3["rows"],
             "category3_colspan": c3["colspan"],
             "category3_by_month": c3["by_month"],
-            "indirect_by_section": indirect_summary,
+            "category4_title": c4["title"],
+            "category4_section_id": c4.get("section_id") or False,
+            "category4_facility_columns": c4["facility_columns"],
+            "category4_rows": c4["rows"],
+            "category4_colspan": c4["colspan"],
+            "category4_by_month": c4["by_month"],
+            "category5_title": c5["title"],
+            "category5_section_id": c5.get("section_id") or False,
+            "category5_facility_columns": c5["facility_columns"],
+            "category5_rows": c5["rows"],
+            "category5_colspan": c5["colspan"],
+            "category5_by_month": c5["by_month"],
+            "category6_title": c6["title"],
+            "category6_section_id": c6.get("section_id") or False,
+            "category6_facility_columns": c6["facility_columns"],
+            "category6_rows": c6["rows"],
+            "category6_colspan": c6["colspan"],
+            "category6_by_month": c6["by_month"],
             "facility_top": facility_rows,
         }
 
@@ -565,7 +567,8 @@ class GhgEmissionDashboard(models.AbstractModel):
         """KPI payload for one emission category: totals by calendar month and operating unit.
 
         Used by the category list KPI strip and the standalone hub. Optional ``extra`` block
-        comes from :meth:`ghg.emission.entry._ghg_category_dashboard_extra_series` (e.g. 1_2 by vehicle type).
+        comes from :meth:`ghg.emission.entry._ghg_category_dashboard_extra_series`
+        (e.g. 1_2 by vehicle type, 3_5 by business travel mode).
         """
         from datetime import date as date_cls
 
@@ -630,12 +633,17 @@ class GhgEmissionDashboard(models.AbstractModel):
 
         ou_ids = sorted(by_ou_tot.keys(), key=lambda oid: (-by_ou_tot[oid], oid or 0))
         mx_ou = max((abs(by_ou_tot[ou]) for ou in ou_ids), default=0.0) or 1.0
+        ou_real_ids = [oid for oid in ou_ids if oid]
+        ou_records = {r.id: r for r in OU.browse(ou_real_ids)}
         by_operating_unit = []
         for ou_id in ou_ids:
             if not ou_id:
                 name = _("No operating unit")
+                chart_color = ""
             else:
-                name = OU.browse(ou_id).display_name
+                ou_rec = ou_records.get(ou_id)
+                name = ou_rec.display_name if ou_rec else ""
+                chart_color = ou_rec.ghg_dashboard_chart_color() if ou_rec else ""
             ton = by_ou_tot[ou_id]
             by_operating_unit.append(
                 {
@@ -643,6 +651,7 @@ class GhgEmissionDashboard(models.AbstractModel):
                     "name": name,
                     "total": round(ton, 6),
                     "bar_pct": round(100.0 * abs(ton) / mx_ou, 2) if mx_ou else 0.0,
+                    "chart_color": chart_color,
                     "by_month": {
                         mk: round(month_ou_tot[mk].get(ou_id, 0.0), 6)
                         for mk in month_keys_sorted

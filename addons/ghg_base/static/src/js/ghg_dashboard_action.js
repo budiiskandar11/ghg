@@ -236,28 +236,52 @@ export class GhgDashboard extends Component {
         this.openDrillDashboard(col.name || _t("GHG Dashboard"), { drill });
     }
 
-    drillCategoryRow(sectionId, catrow) {
-        if (!catrow?.category_id) {
+    /**
+     * Open the standard emission entry list (same model/views as menu "by category")
+     * filtered by category and optional extra domain (e.g. facility column).
+     */
+    async _openEmissionEntriesForCategory(catrow, extraDomain = [], { actionName } = {}) {
+        const cid = catrow?.category_id;
+        if (!cid) {
             return;
         }
-        this.openDrillDashboard(catrow.name || _t("GHG Dashboard"), {
-            drill: { ghg_drill_emission_category_id: catrow.category_id },
+        const base = await this.action.loadAction("ghg_base.action_ghg_emission_entry");
+        const domain = [["category_id", "=", cid], ...extraDomain];
+        const df = this.state.dateFrom;
+        const dt = this.state.dateTo;
+        if (df) {
+            domain.push(["activity_date", ">=", df]);
+        }
+        if (dt) {
+            domain.push(["activity_date", "<=", dt]);
+        }
+        const title = actionName || catrow.name || base.name;
+        const context = { ...(base.context || {}), default_category_id: cid };
+        await this.action.doAction({
+            ...base,
+            name: title,
+            domain,
+            context,
         });
     }
 
-    drillCategoryFacility(sectionId, catrow, col) {
+    async drillCategoryRow(sectionId, catrow) {
+        await this._openEmissionEntriesForCategory(catrow);
+    }
+
+    async drillCategoryFacility(sectionId, catrow, col) {
         if (!catrow?.category_id || !col || col.key === "fac_others") {
             return;
         }
-        const drill = { ghg_drill_emission_category_id: catrow.category_id };
+        const extra = [];
         if (col.key === "fac_none") {
-            drill.ghg_drill_no_facility = true;
+            extra.push(["facility_id", "=", false]);
         } else {
-            drill.ghg_drill_facility_id = col.id;
+            extra.push(["facility_id", "=", col.id]);
         }
-        const title =
-            `${catrow.name || ""} — ${col.name || ""}`.trim() || _t("GHG Dashboard");
-        this.openDrillDashboard(title, { drill });
+        const actionName =
+            `${catrow.name || ""} — ${col.name || ""}`.trim() || undefined;
+        await this._openEmissionEntriesForCategory(catrow, extra, { actionName });
     }
 
     drillMonth(sectionId, mo) {
@@ -315,15 +339,6 @@ export class GhgDashboard extends Component {
         }
         this.openDrillDashboard(row.name || _t("GHG Dashboard"), {
             drill: { ghg_drill_facility_id: row.id },
-        });
-    }
-
-    drillIndirectRow(irow) {
-        if (!irow?.section_id) {
-            return;
-        }
-        this.openDrillDashboard(irow.label || _t("GHG Dashboard"), {
-            drill: { ghg_drill_section_id: irow.section_id },
         });
     }
 

@@ -71,7 +71,17 @@ class GhgEmissionFactor(models.Model):
     )
     is_electricity = fields.Boolean(default=False)
     electricity_factor_id = fields.Float("Electricity factor (kg/kWh)", digits=(16, 2))
-    
+    is_air_plane = fields.Boolean(
+        string="Airplane factor",
+        default=False,
+        help="When set, use the per-passenger intensity below for airplane business travel.",
+    )
+    air_plane_emission = fields.Float(
+        string="Airplane emission (kg CO2e/passenger)",
+        digits=(16, 6),
+        help="Kilograms CO2e per passenger for this factor (airplane / category 3.5).",
+    )
+
     active = fields.Boolean(default=True)
 
     @api.depends("density_kg_liter", "ncv_factor")
